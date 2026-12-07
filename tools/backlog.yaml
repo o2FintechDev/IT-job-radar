@@ -1,0 +1,84 @@
+epics:
+  - id: E1
+    summary: "Étape 1 - Initialisation du projet"
+    description: "Squelette FastAPI, Docker Compose, PostgreSQL, endpoint /health."
+    done:
+      - "docker compose ps : db healthy, api running"
+      - "GET /health renvoie status ok"
+      - "Tests pytest et ruff verts"
+      - ".env absent du dépôt"
+    stories:
+      - id: S1.1
+        summary: "En tant que développeuse, je veux un endpoint GET /health afin de vérifier que l'API est disponible"
+        description: "Endpoint de liveness documenté dans OpenAPI."
+        acceptance:
+          - "GET /health renvoie 200 et status = ok"
+          - "La route apparaît dans /docs"
+          - "Un test pytest couvre la route"
+        tasks:
+          - { id: T1.1.1, summary: "Créer app/main.py et app/config.py" }
+          - { id: T1.1.2, summary: "Écrire tests/test_health.py" }
+        tests:
+          - id: X1.1
+            summary: "Vérifier l'endpoint /health"
+            steps:
+              - action: "Appeler GET http://localhost:8000/health"
+                expected: "Code 200 et corps contenant status = ok"
+      - id: S1.2
+        summary: "En tant que développeuse, je veux lancer l'API et PostgreSQL avec Docker Compose afin d'avoir un environnement reproductible"
+        acceptance:
+          - "Service db en healthy, volume nommé, réseau dédié"
+          - "Dockerfile multi-stage avec utilisateur non-root"
+        tasks:
+          - { id: T1.2.1, summary: "Écrire le Dockerfile multi-stage" }
+          - { id: T1.2.2, summary: "Écrire docker-compose.yml avec healthcheck" }
+        tests:
+          - id: X1.2
+            summary: "Vérifier la stack Docker"
+            steps:
+              - action: "Exécuter docker compose up -d --build puis docker compose ps"
+                expected: "db healthy et api running"
+
+  - id: E2
+    summary: "Étape 2 - Base de données et migrations"
+    description: "Modèles SQLAlchemy, Alembic, repositories, readiness /health/db."
+    done:
+      - "alembic upgrade head et alembic check sans erreur"
+      - "7 tables créées"
+      - "Tests pytest et ruff verts"
+    stories:
+      - id: S2.1
+        summary: "En tant que développeuse, je veux un modèle de données PostgreSQL afin de stocker candidats, offres et scores"
+        acceptance:
+          - "Les 7 tables existent avec clés étrangères et contraintes d'unicité"
+          - "Les colonnes de filtre sont indexées"
+        tasks:
+          - { id: T2.1.1, summary: "Écrire app/db/models.py" }
+          - { id: T2.1.2, summary: "Configurer app/db/session.py" }
+        tests:
+          - id: X2.1
+            summary: "Vérifier la création des tables"
+            steps:
+              - action: "Exécuter \\dt dans psql"
+                expected: "8 tables listées (7 métier + alembic_version)"
+      - id: S2.2
+        summary: "En tant que développeuse, je veux des migrations Alembic réversibles afin de versionner le schéma"
+        acceptance:
+          - "upgrade head puis downgrade base puis upgrade head fonctionnent"
+          - "alembic check ne détecte aucune différence"
+        tasks:
+          - { id: T2.2.1, summary: "Configurer alembic.ini et env.py" }
+          - { id: T2.2.2, summary: "Écrire la migration 0001" }
+      - id: S2.3
+        summary: "En tant que développeuse, je veux des repositories afin d'isoler l'accès aux données"
+        acceptance:
+          - "upsert idempotent sur (source, source_job_id)"
+          - "Pagination des offres"
+        tasks:
+          - { id: T2.3.1, summary: "Écrire app/db/repositories.py et ses tests" }
+      - id: S2.4
+        summary: "En tant qu'exploitante, je veux un endpoint /health/db afin de savoir si la base répond"
+        acceptance:
+          - "200 quand la base répond, 503 sinon"
+        tasks:
+          - { id: T2.4.1, summary: "Ajouter /health/db et tests" }

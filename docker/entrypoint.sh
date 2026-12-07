@@ -1,5 +1,10 @@
 #!/bin/sh
 set -e
 
-# Point d'entrée commun. Les migrations Alembic seront ajoutées ici à l'Étape 2.
+# Applique les migrations au démarrage si RUN_MIGRATIONS=1 (activé pour le service api).
+if [ "${RUN_MIGRATIONS:-0}" = "1" ]; then
+    echo "Application des migrations Alembic..."
+    alembic upgrade head
+fi
+
 exec "$@"

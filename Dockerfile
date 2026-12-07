@@ -28,4 +28,6 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 # ---------- Étape 4 : image de test (dev) ----------
 FROM runtime AS dev
 COPY --from=builder-dev /opt/venv /opt/venv
+# /app appartient à root : les caches des outils vont dans /tmp.
+ENV RUFF_CACHE_DIR=/tmp/.ruff_cache
 CMD ["pytest"]
