@@ -1,0 +1,73 @@
+# Sources d'offres collectées par `make sync-jobs`.
+#
+# Ajouter une entreprise = ajouter une entrée. Champs :
+#   key   : identifiant unique de la source (minuscules, sans espaces)
+#   name  : nom affiché
+#   ats   : smartrecruiters | ashby | greenhouse | lever | talentsoft_rss | bpce_opendata
+#   board : identifiant de l'entreprise chez l'ATS (dans l'adresse de sa page carrière)
+#   tags  : gros_recruteur (recrute massivement), croissance (investit, lève des fonds),
+#           leader (leader de son marché), public (fonction publique)
+#
+# Vérifié le 08/12/2026 : chaque `board` répond avec des offres.
+# Non couverts (protection anti-robots ou API fermée) : Airbus, Air Liquide, Thales,
+# Safran, Capgemini, Orange, EDF, BNP Paribas, Société Générale, AXA, Accenture,
+# Schneider Electric, CGI, SNCF. Pour eux : alertes e-mail de leur site carrière.
+
+sources:
+  # --- Secteur public : État, collectivités territoriales, hôpitaux ---------------
+  - key: service_public
+    name: Choisir le service public
+    ats: talentsoft_rss
+    base_url: https://place-ep-recrute.talent-soft.com
+    prefiltered_it: true # famille de métiers « Numérique »
+    tags: [public]
+    # Famille « Numérique » (3522) x chaque région : 20 offres récentes par flux.
+    feeds:
+      - Rss_JobFamily=3522&Rss_JobRegion=198 # Auvergne-Rhône-Alpes
+      - Rss_JobFamily=3522&Rss_JobRegion=200 # Bourgogne-Franche-Comté
+      - Rss_JobFamily=3522&Rss_JobRegion=201 # Bretagne
+      - Rss_JobFamily=3522&Rss_JobRegion=202 # Centre-Val de Loire
+      - Rss_JobFamily=3522&Rss_JobRegion=204 # Corse
+      - Rss_JobFamily=3522&Rss_JobRegion=196 # Grand Est
+      - Rss_JobFamily=3522&Rss_JobRegion=213 # Hauts-de-France
+      - Rss_JobFamily=3522&Rss_JobRegion=208 # Île-de-France
+      - Rss_JobFamily=3522&Rss_JobRegion=199 # Normandie
+      - Rss_JobFamily=3522&Rss_JobRegion=197 # Nouvelle-Aquitaine
+      - Rss_JobFamily=3522&Rss_JobRegion=209 # Occitanie
+      - Rss_JobFamily=3522&Rss_JobRegion=214 # Pays de la Loire
+      - Rss_JobFamily=3522&Rss_JobRegion=217 # Provence-Alpes-Côte d'Azur
+      - Rss_JobFamily=3522&Rss_JobRegion=205 # DOM
+
+  # --- ESN et ingénierie : les plus gros recruteurs IT -----------------------------
+  - { key: scalian, name: Scalian, ats: smartrecruiters, board: scalian, tags: [gros_recruteur] }
+  - { key: alten, name: Alten, ats: smartrecruiters, board: alten, tags: [gros_recruteur] }
+  - { key: sopra_steria, name: Sopra Steria, ats: smartrecruiters, board: SopraSteria1, tags: [gros_recruteur, leader] }
+  - { key: devoteam, name: Devoteam, ats: smartrecruiters, board: devoteam, tags: [gros_recruteur] }
+
+  # --- Banque : leaders du marché ----------------------------------------------------
+  - key: bpce
+    name: Groupe BPCE
+    ats: bpce_opendata
+    tags: [leader, gros_recruteur]
+  - key: credit_agricole
+    name: Crédit Agricole
+    ats: talentsoft_rss
+    base_url: https://casa-recrute.talent-soft.com
+    tags: [leader]
+    # Un seul flux (20 dernières offres, tous métiers) : couverture IT partielle.
+    feeds: [""]
+
+  # --- Tech en croissance : levées de fonds, forte embauche -------------------------
+  - { key: mistral_ai, name: Mistral AI, ats: ashby, board: mistral.ai, tags: [croissance, leader] }
+  - { key: doctolib, name: Doctolib, ats: ashby, board: doctolib, tags: [croissance, leader] }
+  - { key: qonto, name: Qonto, ats: ashby, board: qonto, tags: [croissance] }
+  - { key: alan, name: Alan, ats: ashby, board: alan, tags: [croissance] }
+  - { key: back_market, name: Back Market, ats: ashby, board: backmarket, tags: [croissance] }
+  - { key: ledger, name: Ledger, ats: ashby, board: ledger, tags: [croissance] }
+  - { key: datadog, name: Datadog, ats: greenhouse, board: datadog, tags: [croissance, leader] }
+  - { key: mirakl, name: Mirakl, ats: greenhouse, board: mirakl, tags: [croissance] }
+  - { key: dataiku, name: Dataiku, ats: greenhouse, board: dataiku, tags: [croissance] }
+  - { key: contentsquare, name: Contentsquare, ats: lever, board: contentsquare, tags: [croissance] }
+  - { key: pigment, name: Pigment, ats: lever, board: pigment, tags: [croissance] }
+  - { key: swile, name: Swile, ats: lever, board: swile, tags: [croissance] }
+  - { key: blablacar, name: BlaBlaCar, ats: lever, board: blablacar, tags: [leader] }

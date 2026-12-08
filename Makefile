@@ -27,11 +27,13 @@ migrate:
 migration-check:
 	docker compose run --rm api alembic check
 
+# Charge les offres fictives de data/sample_jobs.json.
 seed:
-	@echo "Disponible à l'Étape 3 (données d'exemple)"
+	docker compose run --rm --build api python -m app.jobs.sync_jobs --source sample --days 31
 
+# Collecte les offres de toutes les sources de data/companies.yaml.
 sync-jobs:
-	@echo "Disponible aux Étapes 3 et 10 (worker de synchronisation)"
+	docker compose run --rm --build api python -m app.jobs.sync_jobs
 
 jira-plan:
 	python tools/jira_seed.py --dry-run
