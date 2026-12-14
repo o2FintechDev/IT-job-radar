@@ -1,0 +1,62 @@
+# Métiers : autres intitulés utilisés dans les offres pour un même poste.
+#
+# - name    : métier, tel qu'on peut l'écrire dans « Postes visés ».
+# - aliases : autres écritures (comparées sans accents, majuscules ni marques de genre).
+# - related : métiers proches, proposés avec une note plus basse.
+# - exclude : mots du titre qui désignent un autre métier (bancs de test industriels...).
+#
+# Un poste visé absent de ce fichier fonctionne aussi : il est alors cherché tel quel.
+roles:
+  - name: Data Analyst
+    aliases: [analyste data, data analyste, analyste de donnees, analyste donnees, analyste bi, bi analyst, consultant bi, developpeur bi, ingenieur bi, consultant power bi, developpeur power bi, data visualisation, dataviz, charge de reporting, statisticien, analytics analyst, product analyst, consultant data analyst, analyste decisionnel, consultant decisionnel]
+    related: [Data Engineer, Business Analyst, Data Scientist, Data Quality]
+  - name: Data Engineer
+    aliases: [ingenieur data, ingenieur de donnees, ingenieur donnees, developpeur data, developpeur etl, analytics engineer, big data engineer, ingenieur big data, developpeur big data, consultant data engineer, ingenieur decisionnel, integrateur de donnees]
+    related: [Data Analyst, Data Scientist, Data Quality]
+  - name: Data Scientist
+    aliases: [machine learning engineer, ingenieur machine learning, ml engineer, ingenieur ia, ai engineer, ingenieur intelligence artificielle, data science]
+    related: [Data Analyst, Data Engineer]
+  - name: Data Quality
+    aliases: [qualite des donnees, qualite de donnees, data quality analyst, data steward, data manager, gestionnaire de donnees, gestionnaire des donnees, data governance, gouvernance des donnees, gouvernance data]
+    related: [Data Analyst]
+  - name: Business Analyst
+    aliases: [analyste fonctionnel, analyste metier, consultant fonctionnel, moa, amoa, assistant maitrise d ouvrage, assistance maitrise d ouvrage, business analyste, analyste d affaires]
+    related: [Product Owner, Data Analyst, QA Analyst]
+  - name: Product Owner
+    aliases: [product manager, chef de produit digital]
+    related: [Business Analyst]
+  - name: QA Engineer
+    aliases: [ingenieur qa, test engineer, ingenieur test, ingenieur tests, quality assurance engineer, automaticien de tests, ingenieur test automatise, test automation engineer, testeur automaticien, qa automation]
+    related: [QA Analyst]
+    exclude: &industriel [banc, bancs, rf, hf, electronique, mecanique, ferroviaire, ferroviaires, avionique, embarque, embarques, signalisation, hydraulique, essais, nucleaire]
+  - name: QA Analyst
+    aliases: [analyste qa, testeur, testeur logiciel, testeur fonctionnel, analyste test, test analyst, consultant test, consultant qa, charge de recette, recette fonctionnelle, qa tester, test manager]
+    related: [QA Engineer, Business Analyst]
+    exclude: *industriel
+  - name: Développeur
+    aliases: [developpeur logiciel, software engineer, ingenieur logiciel, ingenieur developpement, software developer, concepteur developpeur]
+    related: [Développeur back-end, Développeur front-end, Développeur full stack]
+  - name: Développeur back-end
+    aliases: [developpeur backend, backend engineer, back end engineer, backend developer]
+    related: [Développeur, Développeur full stack]
+  - name: Développeur front-end
+    aliases: [developpeur frontend, frontend engineer, front end engineer, frontend developer]
+    related: [Développeur, Développeur full stack]
+  - name: Développeur full stack
+    aliases: [developpeur fullstack, fullstack engineer, full stack engineer, fullstack developer]
+    related: [Développeur, Développeur back-end, Développeur front-end]
+  - name: Ingénieur DevOps
+    aliases: [devops, devops engineer, sre, site reliability engineer, platform engineer, ingenieur cloud, cloud engineer]
+    related: [Administrateur systèmes et réseaux]
+  - name: Administrateur systèmes et réseaux
+    aliases: [administrateur systeme, administrateur systemes, administrateur reseau, administrateur reseaux, ingenieur systeme et reseau, ingenieur systemes et reseaux, sysadmin]
+    related: [Ingénieur DevOps, Technicien support]
+  - name: Technicien support
+    aliases: [technicien informatique, support utilisateurs, helpdesk, service desk, technicien de proximite, support technique]
+    related: [Administrateur systèmes et réseaux]
+  - name: Analyste cybersécurité
+    aliases: [analyste soc, ingenieur cybersecurite, consultant cybersecurite, security engineer, security analyst, pentester]
+    related: []
+  - name: Chef de projet informatique
+    aliases: [chef de projet it, chef de projet si, chef de projet digital, it project manager, chef de projet data]
+    related: [Business Analyst, Product Owner]

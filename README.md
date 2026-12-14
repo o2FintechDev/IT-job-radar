@@ -5,7 +5,7 @@
 Agent IA de veille des offres informatiques en France : ingestion, nettoyage,
 catégorisation, extraction de compétences, analyse de CV et matching explicable.
 
-**Statut : Étape 4 (profil maître : CV, questions guidées et chat).**
+**Statut : Étape 5a (profil maître, 5 offres du jour, suivi des candidatures).**
 
 ## Démarrage rapide
 
@@ -17,7 +17,7 @@ catégorisation, extraction de compétences, analyse de CV et matching explicabl
 Au démarrage, le service `api` applique automatiquement les migrations
 (`RUN_MIGRATIONS=1` dans `docker-compose.yml`).
 
-Interface (profil) : http://localhost:8000/ · documentation de l'API : http://localhost:8000/docs
+Interface (offres du jour et profil) : http://localhost:8000/ · documentation de l'API : http://localhost:8000/docs
 
 PostgreSQL est exposé sur `localhost:5433` (port 5432 dans le réseau Docker).
 
@@ -57,20 +57,31 @@ Aucun compte ni clé d'API n'est nécessaire : uniquement des données publiques
 
 | Connecteur | Sources |
 |---|---|
-| Flux RSS Talentsoft | **Choisir le service public** (famille « Numérique » : État, collectivités territoriales, hôpitaux, y compris les offres d'emploi-territorial), Crédit Agricole |
+| Flux RSS Talentsoft | **Choisir le service public** (famille « Numérique » : État, collectivités territoriales, hôpitaux, y compris les offres d'emploi-territorial), groupe Crédit Agricole (portail du groupe, LCL, Crédit Agricole CIB, Amundi, Indosuez ; métiers IT et gestion de projet en France), Air France, EDF, Dassault Aviation, CEA, Arkéa, Geodis, MAIF, Matmut, MNT, Sanef |
 | Open data (Licence Ouverte) | Groupe BPCE (filières Informatique et Digital) |
-| SmartRecruiters | Scalian, Alten, Sopra Steria, Devoteam |
+| SmartRecruiters | Scalian, Alten, Sopra Steria, Devoteam, Inetum, Talan, Wavestone, Meritis, CITECH, Sia, Everience, Septeo, Free, Sewan, Sogetrel, Ubisoft, Believe |
 | Ashby | Mistral AI, Doctolib, Qonto, Alan, Back Market, Ledger |
 | Greenhouse | Datadog, Mirakl, Dataiku |
-| Lever | Contentsquare, Pigment, Swile, BlaBlaCar |
+| Lever | Contentsquare, Pigment, Swile, BlaBlaCar, Scaleway |
+| Plan du site (`sitemap`) | Vinci, Sanofi, L'Oréal, Veolia, Decathlon, AXA France, Société Générale, Engie, Worldline, Servier |
+| SAP SuccessFactors | Atos, Alstom, Arkema, Idemia, Ingenico, EssilorLuxottica, Eutelsat, OVHcloud |
+| Phenom | Orange, Thales |
+| Conseil et cabinets (`consulting_sites.py`) | Astek, Smile, Viveris, Synanto, PwC (sans le texte des offres), Michael Page, LHH |
+| Opérateurs télécoms (`telecom_sites.py`) | Bouygues Telecom, SFR |
+| Avature, Talentry, lecteurs dédiés | TotalEnergies, SNCF, Capgemini, Accenture, Schneider Electric |
+
+Les sites sont lus en parallèle, chacun avec son propre délai entre deux appels, et leur
+fichier robots.txt est respecté. La première collecte est longue ; ensuite, seules les
+nouvelles offres sont lues (`skipped_offers` retient celles qui ont été écartées). Une offre
+qui n'est plus dans la liste complète d'un site est fermée automatiquement.
 
 Ajouter une entreprise : une entrée dans `data/companies.yaml` (l'identifiant `board`
 figure dans l'adresse de sa page carrière, par exemple `jobs.lever.co/<board>`).
 
-Non couverts : les sites protégés contre les robots ou sans flux public (Airbus,
-Air Liquide, Thales, Safran, Capgemini, Orange, EDF, BNP Paribas, Société Générale, AXA,
-Accenture…). LinkedIn et Indeed ne sont pas collectés : leurs conditions d'utilisation
-l'interdisent. Pour ces entreprises, utiliser les alertes e-mail de leur site carrière.
+Non couverts : les sites qui refusent l'accès automatique (Cadremploi, Airbus, Air Liquide,
+Safran, BNP Paribas, CGI, Néosoft, Valeo) et O2MAX, qui ne publie aucune offre. LinkedIn, Indeed, Welcome to
+the Jungle et HelloWork ne sont pas collectés : ils interdisent ou bloquent la collecte
+automatisée. Pour eux : alertes e-mail du site, puis bouton **Ajouter une offre**.
 
 ### Traitement de chaque offre
 
@@ -135,9 +146,70 @@ invalide), le suivant prend le relais ; l'interface indique lequel a analysé le
 Les questions guidées et le formulaire fonctionnent sans LLM. Avec un fournisseur en
 ligne, le CV est envoyé à ce service ; le profil reste dans la base PostgreSQL locale.
 
+## Offres du jour (Étape 5a)
+
+Onglet « Offres du jour » de l'interface, ou en ligne de commande :
+
+    python -m app.jobs.daily_offers             # collecte puis sélection
+    python -m app.jobs.daily_offers --no-sync   # sélection parmi les offres déjà en base
+
+1. **Lecture de l'annonce** (`app/matching/requirements.py`) : expérience, contrat et région
+   sont cherchés dans le texte quand la source ne les donne pas.
+2. **Élimination** : contrat refusé, lieu refusé, entreprise exclue, autre métier, ou plus de
+   2,5 ans d'expérience manquants. Une information absente n'élimine jamais l'offre : elle
+   apparaît dans « À vérifier ».
+3. **Note sur 100** (`app/matching/scorer.py`), sans LLM : compétences 40, métier 25,
+   expérience 15 (stages compris), lieu 15, contrat 5.
+4. **Sélection** (`app/matching/selection.py`) : 5 offres par jour au plus, note minimum 60,
+   2 par entreprise, jamais deux fois la même, liens fermés écartés. Réglages :
+   `DAILY_OFFERS`, `DAILY_MIN_SCORE`, `DAILY_MAX_PER_COMPANY`.
+5. **Réponse** : « Ça m'intéresse », « J'ai postulé » ou « Pas pour moi » avec une raison
+   (`job_matches.status`). Les offres des jours précédents restent consultables.
+6. **Erreur** : si le lien ne mène pas à l'offre, ce bouton la retire définitivement et la
+   remplace par la suivante. Un second clic, dans « Autres offres », annule le signalement.
+
+Les intitulés équivalents (« Data Analyst » = « analyste BI »...) sont dans `data/roles.yaml`.
+
+Le site de BPCE répond toujours que la page existe : une offre retirée y est repérée à son
+absence de leur liste publique, à la collecte suivante.
+
+## Ajouter une offre vue ailleurs
+
+Bouton **Ajouter une offre** de l'onglet « Offres du jour » : donne le lien, le texte de
+l'annonce ou les deux. Les informations sont remplies automatiquement, tu les vérifies, puis
+l'offre est notée selon ton profil. Si la candidature est déjà envoyée, indique sa date : l'offre
+va directement dans **Candidatures**.
+
+| Ce que tu donnes | Ce qui se passe |
+|---|---|
+| Lien d'un site carrière au format standard (schema.org/JobPosting) | Tout est lu dans la page, sans IA |
+| Lien d'un autre site lisible | L'IA remplit les champs à partir du texte de la page |
+| Lien LinkedIn, Indeed, Welcome to the Jungle, HelloWork, Glassdoor, Cadremploi | Le site n'est jamais appelé : colle aussi le texte |
+| Texte collé | L'IA remplit les champs (sans IA : intitulé et contrat seulement) |
+
+- Une offre ajoutée ne compte pas dans les 5 du jour. Incompatible avec tes critères, elle est
+  quand même notée, avec la raison dans « À vérifier ».
+- Ajouter de nouveau le même lien corrige l'offre précédente.
+- Le fichier robots.txt des sites est respecté et les adresses du réseau local sont refusées.
+- API : `POST /offers/draft` (lecture) puis `POST /offers` (enregistrement).
+
+## Candidatures et analyse
+
+« J'ai postulé » copie l'offre (texte de l'annonce, note, compétences) dans la table
+`applications` : le suivi reste complet même si l'annonce disparaît. L'offre n'est plus
+proposée et passe dans l'onglet **Candidatures**, trié de la plus ancienne à la plus récente.
+
+- **Suivi** (`app/applications/service.py`) : étape, date de candidature, date de la première
+  réponse, date d'entretien, notes. Changer d'étape remplit la date du jour si elle manque.
+  « Retirer » annule une erreur : l'offre redevient « Ça m'intéresse ».
+- **À relancer** : sans réponse depuis `FOLLOW_UP_DAYS` jours (10 par défaut).
+- **Analyse** (`app/applications/analytics.py`) : nombre de candidatures, taux et délai de
+  réponse, entretiens, note moyenne globale et par critère, répartition par semaine, étape,
+  métier, entreprise, région et contrat, compétences manquantes ou demandées.
+
 ## Modèle de données
 
-`candidates`, `candidate_skills`, `jobs`, `job_skills`, `job_matches`, `agent_runs`,
+`candidates`, `candidate_skills`, `jobs`, `job_skills`, `job_matches`, `applications`, `agent_runs`,
 `data_quality_issues` (voir `app/db/models.py` et `alembic/versions/`).
 
 ## Backlog Jira (optionnel)

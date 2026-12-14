@@ -357,6 +357,7 @@ function applyResponse(data) {
   $("dirty").hidden = true;
   $("workspace").hidden = false;
   $("progress").hidden = false;
+  $("tabs").hidden = false;
   $("progress-score").textContent = data.completeness.score;
   $("progress-bar").style.width = `${data.completeness.score}%`;
   $("progress").title = data.completeness.missing.length
@@ -589,7 +590,4 @@ $("load-training").addEventListener("click", loadTraining);
 window.addEventListener("beforeunload", (e) => { if (state.dirty) e.preventDefault(); });
 $("retry").addEventListener("click", () => location.reload());
 
-// Au démarrage : le profil s'il existe, sinon l'import du CV.
-load().then(() => {
-  $(state.loadFailed ? "load-error" : "view-profile").hidden = false;
-});
+const profileLoaded = load();

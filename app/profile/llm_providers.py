@@ -15,20 +15,25 @@ from typing import Any
 import httpx
 from pydantic import BaseModel, ValidationError
 
+from app.ingestion.offer_page import OfferDraft
 from app.profile.cv_reader import CvFile
 from app.profile.llm import (
     CHAT_PROMPT,
     EXTRACTION_PROMPT,
+    OFFER_PROMPT,
     LlmError,
     LlmNotConfiguredError,
     LlmQuotaError,
     LlmUnavailableError,
     ProfileLlm,
     ProfileUpdate,
+    offer_prompt,
     profile_snapshot,
+    to_offer_draft,
 )
 from app.profile.llm_schema import (
     LlmCv,
+    LlmOffer,
     LlmProfileUpdate,
     to_cv_data,
     to_update_fields,
@@ -96,6 +101,9 @@ class JsonSchemaProfileLlm:
         )
         update = self._call(CHAT_PROMPT, user, LlmProfileUpdate)
         return ProfileUpdate(**to_update_fields(profile, update))
+
+    def read_offer(self, text: str) -> OfferDraft:
+        return to_offer_draft(self._call(OFFER_PROMPT, offer_prompt(text), LlmOffer), text)
 
 
 class OllamaProfileLlm(JsonSchemaProfileLlm):
@@ -220,3 +228,6 @@ class FallbackProfileLlm:
 
     def interpret(self, profile: CandidateProfile, message: str) -> ProfileUpdate:
         return self._run("interpret", profile, message)
+
+    def read_offer(self, text: str) -> OfferDraft:
+        return self._run("read_offer", text)

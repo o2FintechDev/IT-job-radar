@@ -11,6 +11,7 @@ EXPECTED_TABLES = {
     "jobs",
     "job_skills",
     "job_matches",
+    "applications",
     "agent_runs",
     "data_quality_issues",
 }

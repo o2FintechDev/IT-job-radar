@@ -1,8 +1,9 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -124,6 +125,8 @@ class Job(CreatedAtMixin, UpdatedAtMixin, Base):
     duplicate_of_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("jobs.id", ondelete="SET NULL")
     )
+    # Renseigné quand le lien de l'annonce ne mène plus à l'offre (pourvue, dépubliée).
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     skills: Mapped[list["JobSkill"]] = relationship(
         back_populates="job", cascade="all, delete-orphan", passive_deletes=True
@@ -151,10 +154,13 @@ class JobSkill(CreatedAtMixin, Base):
 
 
 class JobMatch(Base):
+    """Offre proposée au candidat, avec le détail de sa note et la réponse donnée."""
+
     __tablename__ = "job_matches"
     __table_args__ = (
         UniqueConstraint("candidate_id", "job_id", name="uq_job_matches_candidate_job"),
         Index("ix_job_matches_candidate_id_score", "candidate_id", "score"),
+        Index("ix_job_matches_candidate_id_proposed_on", "candidate_id", "proposed_on"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -170,12 +176,76 @@ class JobMatch(Base):
     missing_skills: Mapped[list[Any]] = mapped_column(JSONB, default=list)
     explanation: Mapped[str] = mapped_column(Text, default="")
     rank: Mapped[int | None] = mapped_column(Integer)
+    # Points à vérifier : informations absentes de l'annonce, exigence un peu haute.
+    warnings: Mapped[list[Any]] = mapped_column(JSONB, default=list, server_default="[]")
+    # Lus dans l'annonce quand la source ne les fournit pas.
+    contract: Mapped[str | None] = mapped_column(Text)
+    experience_required: Mapped[int | None] = mapped_column(Integer)
+    proposed_on: Mapped[date | None] = mapped_column(Date)
+    # new | interested | rejected | applied
+    status: Mapped[str] = mapped_column(Text, default="new", server_default="new")
+    rejection_reason: Mapped[str | None] = mapped_column(Text)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     computed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
 
     candidate: Mapped["Candidate"] = relationship(back_populates="matches")
     job: Mapped["Job"] = relationship(back_populates="matches")
+
+
+class Application(CreatedAtMixin, UpdatedAtMixin, Base):
+    """Candidature envoyée, avec une copie de l'offre : l'annonce peut disparaître ensuite."""
+
+    __tablename__ = "applications"
+    __table_args__ = (
+        UniqueConstraint("candidate_id", "job_id", name="uq_applications_candidate_job"),
+        Index("ix_applications_candidate_id_applied_on", "candidate_id", "applied_on"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    candidate_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"))
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id", ondelete="SET NULL"))
+
+    # --- Suivi ---
+    applied_on: Mapped[date] = mapped_column(Date)
+    # waiting | replied | interview | offer | refused | withdrawn
+    status: Mapped[str] = mapped_column(Text, default="waiting", server_default="waiting")
+    # Première réponse de l'employeur, quelle qu'elle soit.
+    response_on: Mapped[date | None] = mapped_column(Date)
+    interview_on: Mapped[date | None] = mapped_column(Date)
+    notes: Mapped[str | None] = mapped_column(Text)
+
+    # --- Copie de l'offre au moment de la candidature ---
+    source: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(Text)
+    company: Mapped[str | None] = mapped_column(Text)
+    location: Mapped[str | None] = mapped_column(Text)
+    region: Mapped[str | None] = mapped_column(Text)
+    remote: Mapped[str | None] = mapped_column(Text)
+    contract: Mapped[str | None] = mapped_column(Text)
+    salary: Mapped[str | None] = mapped_column(Text)
+    experience_required: Mapped[int | None] = mapped_column(Integer)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    url: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str] = mapped_column(Text)
+    score: Mapped[float] = mapped_column(Float)
+    skill_score: Mapped[float] = mapped_column(Float)
+    role_score: Mapped[float] = mapped_column(Float)
+    experience_score: Mapped[float] = mapped_column(Float)
+    location_score: Mapped[float] = mapped_column(Float)
+    contract_score: Mapped[float] = mapped_column(Float)
+    matched_skills: Mapped[list[Any]] = mapped_column(JSONB, default=list)
+    missing_skills: Mapped[list[Any]] = mapped_column(JSONB, default=list)
+
+
+class SkippedOffer(CreatedAtMixin, Base):
+    """Offre lue puis écartée (hors de France, trop ancienne) : inutile de la relire."""
+
+    __tablename__ = "skipped_offers"
+
+    source: Mapped[str] = mapped_column(Text, primary_key=True)
+    source_job_id: Mapped[str] = mapped_column(Text, primary_key=True)
 
 
 class AgentRun(CreatedAtMixin, Base):

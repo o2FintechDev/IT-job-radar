@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Iterator
+from collections.abc import Iterator, Set
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -46,6 +46,12 @@ class JobSource(ABC):
     # Vrai si la source ne renvoie déjà que des offres IT (flux « Numérique », filière
     # « Informatique »...). Sinon, la synchronisation écarte les offres non IT.
     prefiltered_it: bool = False
+    # Renseignés pendant la collecte :
+    # - toutes les offres en ligne, si la source en donne la liste complète (sinon None).
+    #   Celles qui n'y sont plus ont été retirées ;
+    # - offres lues puis écartées par la source, à ne pas relire.
+    open_ids: Set[str] | None = None
+    skipped_ids: Set[str] = frozenset()
 
     def is_configured(self) -> bool:
         """Faux si des identifiants manquent : la synchronisation ignore alors la source."""

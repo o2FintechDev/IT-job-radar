@@ -9,6 +9,12 @@
 <body>
   <header class="topbar">
     <div class="brand">IT Job Radar</div>
+    <nav class="tabs" id="tabs" hidden>
+      <button data-view="offers">Offres du jour</button>
+      <button data-view="applications">Candidatures</button>
+      <button data-view="analysis">Analyse</button>
+      <button data-view="profile">Mon profil</button>
+    </nav>
     <div class="progress" id="progress" hidden>
       <div class="progress-label"><span id="progress-score">0</span> % complété</div>
       <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
@@ -23,6 +29,55 @@
       <p class="muted" id="load-error-detail"></p>
       <button class="primary" id="retry">Réessayer</button>
     </section>
+  </main>
+
+  <main id="view-offers" hidden>
+    <section class="card offers-head">
+      <div>
+        <h1 id="offers-title">Offres du jour</h1>
+        <p class="muted" id="offers-info"></p>
+      </div>
+      <div class="actions">
+        <button id="add-offer" aria-controls="offer-form" aria-expanded="false">Ajouter une offre</button>
+        <button class="primary" id="run-offers">Chercher mes offres du jour</button>
+      </div>
+    </section>
+    <section class="card" id="offer-form" hidden></section>
+    <p class="notice" id="run-status" role="status" hidden></p>
+    <div id="offers"></div>
+    <section id="added-block" hidden>
+      <h2>Offres que tu as ajoutées</h2>
+      <div id="added"></div>
+    </section>
+    <section id="history-block" hidden>
+      <div class="card-head">
+        <h2>Autres offres</h2>
+        <select id="history-filter" aria-label="Filtrer les offres précédentes">
+          <option value="">Toutes</option>
+          <option value="interested">Ça m'intéresse</option>
+          <option value="new">Sans réponse</option>
+          <option value="rejected">Pas pour moi</option>
+          <option value="error">Erreur de lien</option>
+        </select>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <main id="view-applications" hidden>
+    <section class="card offers-head">
+      <div>
+        <h1>Candidatures</h1>
+        <p class="muted" id="applications-info"></p>
+      </div>
+      <select id="applications-filter" aria-label="Filtrer les candidatures"></select>
+    </section>
+    <div id="applications"></div>
+  </main>
+
+  <main id="view-analysis" hidden>
+    <h1>Analyse de mes candidatures</h1>
+    <div id="analysis"></div>
   </main>
 
   <main id="view-profile" hidden>
@@ -85,5 +140,8 @@
 
   <div class="toast" id="toast" hidden></div>
   <script src="app.js"></script>
+  <script src="applications.js"></script>
+  <script src="offers.js"></script>
+  <script src="add-offer.js"></script>
 </body>
 </html>

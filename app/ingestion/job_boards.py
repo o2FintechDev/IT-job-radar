@@ -163,6 +163,7 @@ class JobBoardSource(JobSource):
             if self._client is None:
                 client.close()
 
+        self.open_ids = {str(job["id"]) for job in jobs}
         returned = 0
         for job in jobs:
             if returned >= limit:

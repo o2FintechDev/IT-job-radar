@@ -3,7 +3,9 @@
 import pytest
 
 
-@pytest.mark.parametrize("path", ["/ui/", "/ui/app.js", "/ui/styles.css"])
+@pytest.mark.parametrize(
+    "path", ["/ui/", "/ui/app.js", "/ui/offers.js", "/ui/add-offer.js", "/ui/styles.css"]
+)
 def test_browser_revalidates_interface_files(client, path):
     response = client.get(path)
     assert response.status_code == 200

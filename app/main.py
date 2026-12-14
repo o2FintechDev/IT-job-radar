@@ -10,7 +10,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.api.routes_applications import router as applications_router
 from app.api.routes_jobs import router as jobs_router
+from app.api.routes_matching import router as offers_router
 from app.api.routes_profile import router as profile_router
 from app.config import get_settings
 from app.db.session import get_db
@@ -51,6 +53,8 @@ app = FastAPI(
 )
 app.include_router(jobs_router)
 app.include_router(profile_router)
+app.include_router(offers_router)
+app.include_router(applications_router)
 # Interface web (HTML/JS sans étape de build), servie par l'API.
 app.mount("/ui", WebFiles(directory=Path(__file__).parent / "web", html=True), name="ui")
 
