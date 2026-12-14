@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Job Radar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">IT Job Radar</div>
+    <div class="progress" id="progress" hidden>
+      <div class="progress-label"><span id="progress-score">0</span> % complété</div>
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <main id="load-error" hidden>
+    <section class="card">
+      <h1>Ton profil n'a pas pu être chargé</h1>
+      <p>Tes informations ne sont pas effacées : inutile de réimporter ton CV. Vérifie que
+        Docker Desktop est ouvert et que <code>run.cmd</code> tourne, puis réessaie.</p>
+      <p class="muted" id="load-error-detail"></p>
+      <button class="primary" id="retry">Réessayer</button>
+    </section>
+  </main>
+
+  <main id="view-profile" hidden>
+    <section class="card upload" id="upload">
+      <div class="upload-text">
+        <h1 id="upload-title">Importe ton CV</h1>
+        <p id="upload-help">PDF, Word (.docx) ou texte, 5 Mo maximum. Il est lu une seule fois :
+          les informations sont rangées dans ton profil, que tu pourras corriger et compléter.</p>
+        <p class="muted" id="cv-info"></p>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="cv-file" accept=".pdf,.docx,.txt,.md" hidden>
+        <span id="dropzone-label">Dépose ton CV ici ou <u>choisis un fichier</u></span>
+      </label>
+      <button class="link" id="rescan" hidden>Réanalyser le même CV</button>
+    </section>
+
+    <div class="layout" id="workspace" hidden>
+      <section class="card profile">
+        <div class="card-head">
+          <h2>Profil</h2>
+          <div class="actions">
+            <span class="muted" id="dirty" hidden>Modifications non enregistrées</span>
+            <button class="primary" id="save">Enregistrer</button>
+          </div>
+        </div>
+        <p class="muted">Tout est modifiable. Les éléments marqués <span class="badge cv">CV</span>
+          viennent de ton CV, <span class="badge utilisateur">toi</span> de tes réponses,
+          <span class="badge suggestion">suggestion</span> d'une suggestion que tu as confirmée.</p>
+        <div id="sections"></div>
+      </section>
+
+      <aside class="side">
+        <section class="card assistant">
+          <div class="card-head">
+            <h2>Assistant</h2>
+            <button class="link" id="restart" title="Reposer les questions passées">Questions passées</button>
+          </div>
+          <div class="chat" id="chat"></div>
+          <div id="question"></div>
+          <form class="chat-input" id="chat-form">
+            <textarea id="chat-text" rows="2"
+              placeholder="Ex. : j'ai aussi fait 6 mois de stage chez Orange en support réseau"></textarea>
+            <button class="primary" type="submit">Envoyer</button>
+          </form>
+        </section>
+
+        <section class="card training">
+          <div class="card-head">
+            <h2>Progresser</h2>
+            <button id="load-training">Analyser face aux offres</button>
+          </div>
+          <p class="muted">Compare tes compétences à celles demandées dans les offres collectées
+            pour les postes que tu vises, et propose formations et certifications.</p>
+          <div id="training"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

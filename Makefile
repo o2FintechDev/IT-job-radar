@@ -1,7 +1,14 @@
-.PHONY: up down logs test lint format migrate migration-check seed sync-jobs jira-plan jira-seed
+.PHONY: run up down logs test lint format migrate migration-check seed sync-jobs jira-plan jira-seed
 
 up:
 	docker compose up -d --build
+
+# API lancée sur le PC (venv local) : nécessaire pour LLM_PROVIDER=claude_code
+run:
+	docker compose up -d --wait db
+	docker compose stop api
+	python -m alembic upgrade head
+	python -m uvicorn app.main:app --port 8000
 
 down:
 	docker compose down

@@ -18,7 +18,14 @@ API = (
     "https://bpce.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
     "groupe-bpce-offres-emploi/records"
 )
-IT_INDUSTRIES = ("Informatique", "Digital", "Numerique", "Data", "Cybersécurité", "Systèmes d'information")
+IT_INDUSTRIES = (
+    "Informatique",
+    "Digital",
+    "Numerique",
+    "Data",
+    "Cybersécurité",
+    "Systèmes d'information",
+)
 PAGE_SIZE = 100
 
 

@@ -8,3 +8,6 @@ alembic==1.14.0
 python-multipart==0.0.20
 httpx==0.28.1
 PyYAML==6.0.2
+anthropic==2.19.0
+pypdf==7.3.1
+python-docx==1.2.0

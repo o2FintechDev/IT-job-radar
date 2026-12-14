@@ -1,0 +1,137 @@
+# Référentiel des compétences techniques.
+#
+# - name     : nom affiché et stocké dans le profil.
+# - category : famille (langage, data, cloud, devops, ...).
+# - aliases  : autres écritures reconnues dans un CV ou une offre (comparées sans accents
+#              ni majuscules, mot à mot).
+# - related  : compétences souvent pratiquées avec celle-ci. Le chatbot les propose
+#              (« Tu as Python et Excel : as-tu aussi fait du VBA ? ») ; il n'ajoute
+#              rien sans ta confirmation.
+skills:
+  # --- Langages ---
+  - {name: Python, category: langage, aliases: [python3], related: [Pandas, NumPy, SQL, Django, FastAPI, Flask, Pytest, Jupyter, Git]}
+  - {name: Java, category: langage, aliases: [java ee, jee, j2ee], related: [Spring, Maven, JUnit, Hibernate, SQL, Git]}
+  - {name: JavaScript, category: langage, aliases: [js, ecmascript], related: [TypeScript, React, Node.js, HTML, CSS, Vue.js]}
+  - {name: TypeScript, category: langage, aliases: [ts], related: [JavaScript, React, Angular, Node.js]}
+  - {name: C#, category: langage, aliases: [csharp, c sharp], related: [.NET, SQL Server, Azure, Visual Studio]}
+  - {name: .NET, category: framework, aliases: [dotnet, asp.net, net core], related: [C#, SQL Server, Azure]}
+  - {name: C, category: langage, aliases: [langage c], related: [C++, Linux, Embarqué]}
+  - {name: C++, category: langage, aliases: [cpp], related: [C, Linux, Qt]}
+  - {name: Go, category: langage, aliases: [golang], related: [Docker, Kubernetes, gRPC]}
+  - {name: PHP, category: langage, aliases: [], related: [Symfony, Laravel, MySQL, HTML, CSS]}
+  - {name: Ruby, category: langage, aliases: [ruby on rails, rails], related: [PostgreSQL, Git]}
+  - {name: Kotlin, category: langage, aliases: [], related: [Android, Java]}
+  - {name: Swift, category: langage, aliases: [], related: [iOS]}
+  - {name: R, category: langage, aliases: [rstudio], related: [Statistiques, SQL, Python]}
+  - {name: SQL, category: data, aliases: [requetes sql, t-sql, pl/sql, plsql], related: [PostgreSQL, MySQL, Oracle, SQL Server, Modélisation de données]}
+  - {name: Bash, category: systeme, aliases: [shell, scripting shell, sh], related: [Linux, Git, PowerShell]}
+  - {name: PowerShell, category: systeme, aliases: [], related: [Windows Server, Active Directory, Bash]}
+  - {name: VBA, category: bureautique, aliases: [macros excel, macro excel, visual basic], related: [Excel, Access, Power Query]}
+  - {name: Scala, category: langage, aliases: [], related: [Spark, Java]}
+  - {name: HTML, category: web, aliases: [html5], related: [CSS, JavaScript]}
+  - {name: CSS, category: web, aliases: [css3, sass, scss], related: [HTML, JavaScript, Tailwind]}
+
+  # --- Frameworks web et mobile ---
+  - {name: React, category: framework, aliases: [react.js, reactjs], related: [JavaScript, TypeScript, Redux, Next.js, HTML, CSS]}
+  - {name: Angular, category: framework, aliases: [angularjs], related: [TypeScript, RxJS, HTML, CSS]}
+  - {name: Vue.js, category: framework, aliases: [vue, vuejs], related: [JavaScript, HTML, CSS]}
+  - {name: Next.js, category: framework, aliases: [nextjs], related: [React, TypeScript]}
+  - {name: Node.js, category: framework, aliases: [nodejs, node, express, nestjs], related: [JavaScript, TypeScript, MongoDB, API REST]}
+  - {name: Django, category: framework, aliases: [], related: [Python, PostgreSQL, API REST]}
+  - {name: FastAPI, category: framework, aliases: [], related: [Python, Pydantic, API REST, Docker]}
+  - {name: Flask, category: framework, aliases: [], related: [Python, API REST]}
+  - {name: Spring, category: framework, aliases: [spring boot, springboot], related: [Java, Maven, Hibernate, API REST]}
+  - {name: Symfony, category: framework, aliases: [], related: [PHP, MySQL]}
+  - {name: Laravel, category: framework, aliases: [], related: [PHP, MySQL]}
+  - {name: Android, category: mobile, aliases: [], related: [Kotlin, Java]}
+  - {name: iOS, category: mobile, aliases: [], related: [Swift]}
+  - {name: Flutter, category: mobile, aliases: [dart], related: [Firebase]}
+  - {name: API REST, category: web, aliases: [rest, api rest, restful, api], related: [Postman, OpenAPI, JSON]}
+  - {name: GraphQL, category: web, aliases: [], related: [API REST, Node.js]}
+
+  # --- Data et IA ---
+  - {name: Pandas, category: data, aliases: [], related: [Python, NumPy, Jupyter, Matplotlib]}
+  - {name: NumPy, category: data, aliases: [numpy], related: [Python, Pandas]}
+  - {name: Matplotlib, category: data, aliases: [seaborn], related: [Python, Pandas]}
+  - {name: Jupyter, category: data, aliases: [jupyter notebook, notebook], related: [Python, Pandas]}
+  - {name: Scikit-learn, category: ia, aliases: [sklearn, scikit learn], related: [Python, Pandas, Machine Learning]}
+  - {name: Machine Learning, category: ia, aliases: [apprentissage automatique, ml], related: [Scikit-learn, Python, Statistiques]}
+  - {name: Deep Learning, category: ia, aliases: [reseaux de neurones], related: [PyTorch, TensorFlow, Python]}
+  - {name: PyTorch, category: ia, aliases: [], related: [Deep Learning, Python]}
+  - {name: TensorFlow, category: ia, aliases: [keras], related: [Deep Learning, Python]}
+  - {name: IA générative, category: ia, aliases: [llm, llms, genai, ia generative, rag, prompt engineering], related: [Python, LangChain, API REST]}
+  - {name: LangChain, category: ia, aliases: [llamaindex], related: [IA générative, Python]}
+  - {name: Statistiques, category: data, aliases: [statistique, statistics], related: [R, Python, Excel]}
+  - {name: Spark, category: data, aliases: [pyspark, apache spark], related: [Python, Scala, Databricks, Hadoop]}
+  - {name: Hadoop, category: data, aliases: [hdfs, hive], related: [Spark]}
+  - {name: Databricks, category: data, aliases: [], related: [Spark, Python, Azure]}
+  - {name: Snowflake, category: data, aliases: [], related: [SQL, dbt]}
+  - {name: dbt, category: data, aliases: [], related: [SQL, Snowflake, BigQuery]}
+  - {name: Airflow, category: data, aliases: [apache airflow], related: [Python, SQL, Docker]}
+  - {name: Kafka, category: data, aliases: [apache kafka], related: [Spark, Java]}
+  - {name: BigQuery, category: data, aliases: [], related: [SQL, GCP]}
+  - {name: ETL, category: data, aliases: [elt, talend, informatica, ssis], related: [SQL, Airflow]}
+  - {name: Modélisation de données, category: data, aliases: [modelisation de donnees, merise, uml, data modeling], related: [SQL]}
+  - {name: Power BI, category: bi, aliases: [powerbi], related: [Excel, Power Query, SQL, DAX]}
+  - {name: DAX, category: bi, aliases: [], related: [Power BI]}
+  - {name: Tableau, category: bi, aliases: [tableau software], related: [SQL, Excel]}
+  - {name: Qlik, category: bi, aliases: [qlikview, qlik sense], related: [SQL]}
+  - {name: Power Query, category: bi, aliases: [], related: [Excel, Power BI]}
+  - {name: Looker, category: bi, aliases: [looker studio, google data studio], related: [SQL, BigQuery]}
+
+  # --- Bases de données ---
+  - {name: PostgreSQL, category: base de donnees, aliases: [postgres, postgresql], related: [SQL]}
+  - {name: MySQL, category: base de donnees, aliases: [mariadb], related: [SQL, PHP]}
+  - {name: Oracle, category: base de donnees, aliases: [oracle database], related: [SQL]}
+  - {name: SQL Server, category: base de donnees, aliases: [mssql, microsoft sql server], related: [SQL, C#]}
+  - {name: MongoDB, category: base de donnees, aliases: [mongo], related: [Node.js, NoSQL]}
+  - {name: NoSQL, category: base de donnees, aliases: [cassandra, redis, elasticsearch], related: [MongoDB]}
+  - {name: Access, category: bureautique, aliases: [microsoft access, ms access], related: [VBA, SQL, Excel]}
+
+  # --- Cloud, DevOps ---
+  - {name: AWS, category: cloud, aliases: [amazon web services, ec2, s3, lambda], related: [Terraform, Docker, Linux]}
+  - {name: Azure, category: cloud, aliases: [microsoft azure], related: [Terraform, PowerShell, Azure DevOps]}
+  - {name: GCP, category: cloud, aliases: [google cloud, google cloud platform], related: [BigQuery, Kubernetes, Terraform]}
+  - {name: Docker, category: devops, aliases: [conteneurs, containers, docker compose], related: [Kubernetes, Linux, CI/CD]}
+  - {name: Kubernetes, category: devops, aliases: [k8s, openshift, helm], related: [Docker, Terraform, CI/CD]}
+  - {name: Terraform, category: devops, aliases: [infrastructure as code, iac], related: [AWS, Azure, Ansible]}
+  - {name: Ansible, category: devops, aliases: [], related: [Linux, Terraform]}
+  - {name: CI/CD, category: devops, aliases: [ci cd, integration continue, gitlab ci, github actions, jenkins], related: [Git, Docker]}
+  - {name: Azure DevOps, category: devops, aliases: [], related: [CI/CD, Azure]}
+  - {name: Git, category: outil, aliases: [github, gitlab, bitbucket], related: [CI/CD]}
+  - {name: Linux, category: systeme, aliases: [unix, debian, ubuntu, red hat, redhat, centos], related: [Bash, Docker]}
+  - {name: Monitoring, category: devops, aliases: [prometheus, grafana, datadog, zabbix, nagios], related: [Linux, Kubernetes]}
+
+  # --- Systèmes, réseaux, sécurité ---
+  - {name: Windows Server, category: systeme, aliases: [windows serveur], related: [Active Directory, PowerShell, VMware]}
+  - {name: Active Directory, category: systeme, aliases: [ad, gpo, entra id, azure ad], related: [Windows Server, PowerShell]}
+  - {name: VMware, category: systeme, aliases: [vsphere, esxi, virtualisation, hyper-v, proxmox], related: [Windows Server, Linux]}
+  - {name: Réseaux TCP/IP, category: reseau, aliases: [tcp/ip, tcp ip, lan, wan, vlan, dns, dhcp, routage], related: [Cisco, Pare-feu]}
+  - {name: Cisco, category: reseau, aliases: [ccna], related: [Réseaux TCP/IP]}
+  - {name: Pare-feu, category: securite, aliases: [firewall, fortinet, palo alto, stormshield], related: [Réseaux TCP/IP]}
+  - {name: Cybersécurité, category: securite, aliases: [cybersecurite, securite informatique, ssi], related: [ISO 27001, Pare-feu, SIEM]}
+  - {name: SIEM, category: securite, aliases: [splunk, qradar, soc], related: [Cybersécurité]}
+  - {name: ISO 27001, category: securite, aliases: [iso27001, ebios, rgpd, gdpr], related: [Cybersécurité]}
+  - {name: Microsoft 365, category: systeme, aliases: [office 365, o365, m365, exchange, sharepoint, teams], related: [Active Directory]}
+  - {name: ITIL, category: methode, aliases: [], related: [ServiceNow, GLPI]}
+  - {name: GLPI, category: outil, aliases: [], related: [ITIL]}
+  - {name: ServiceNow, category: outil, aliases: [], related: [ITIL]}
+
+  # --- Méthodes, gestion de projet, tests ---
+  - {name: Agile Scrum, category: methode, aliases: [agile, scrum, kanban, safe], related: [Jira]}
+  - {name: Jira, category: outil, aliases: [confluence], related: [Agile Scrum]}
+  - {name: Gestion de projet, category: methode, aliases: [pilotage de projet, chef de projet, prince2, pmp], related: [Agile Scrum, MS Project]}
+  - {name: MS Project, category: outil, aliases: [microsoft project], related: [Gestion de projet]}
+  - {name: Tests automatisés, category: test, aliases: [tests unitaires, test unitaire, tdd, selenium, cypress, playwright], related: [Pytest, JUnit, CI/CD]}
+  - {name: Pytest, category: test, aliases: [], related: [Python, Tests automatisés]}
+  - {name: JUnit, category: test, aliases: [], related: [Java, Tests automatisés]}
+  - {name: Postman, category: test, aliases: [], related: [API REST]}
+  - {name: Maven, category: outil, aliases: [gradle], related: [Java]}
+  - {name: Hibernate, category: framework, aliases: [jpa], related: [Java, SQL]}
+  - {name: SAP, category: erp, aliases: [sap s/4hana, s4hana], related: [SQL]}
+  - {name: Salesforce, category: crm, aliases: [], related: [API REST]}
+
+  # --- Bureautique ---
+  - {name: Excel, category: bureautique, aliases: [microsoft excel, tableaux croises dynamiques, tcd], related: [VBA, Power Query, Power BI, Access, SQL]}
+  - {name: Word, category: bureautique, aliases: [microsoft word], related: [Excel]}
+  - {name: PowerPoint, category: bureautique, aliases: [], related: [Excel]}

@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import httpx
 
 from app.ingestion import smartrecruiters
-from app.ingestion.bpce_opendata import BpceOpenDataSource, parse_date
+from app.ingestion.bpce_opendata import IT_INDUSTRIES, BpceOpenDataSource, parse_date
 from app.ingestion.common import without_personal_data
 from app.ingestion.http import PoliteClient
 from app.ingestion.job_boards import JobBoardSource
@@ -272,7 +272,9 @@ def bpce_record(reference: str, country: str = "France", city: str = "Paris") ->
 
 def test_bpce_filters_it_industries_and_removes_personal_data():
     def handler(request: httpx.Request) -> httpx.Response:
-        assert 'jobindustry in ("Informatique", "Digital")' in request.url.params["where"]
+        where = request.url.params["where"]
+        assert where.startswith("jobindustry in (")
+        assert all(f'"{industry}"' in where for industry in IT_INDUSTRIES)
         records = [bpce_record("B1"), bpce_record("B2", country="Chine")]
         return httpx.Response(200, json={"results": records})
 

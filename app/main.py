@@ -1,13 +1,17 @@
 import logging
-from typing import Annotated
+from pathlib import Path
+from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.api.routes_jobs import router as jobs_router
+from app.api.routes_profile import router as profile_router
 from app.config import get_settings
 from app.db.session import get_db
 
@@ -28,12 +32,32 @@ class DatabaseHealthResponse(BaseModel):
     database: str
 
 
+class WebFiles(StaticFiles):
+    """Fichiers de l'interface, revérifiés par le navigateur à chaque ouverture.
+
+    Sinon, après une mise à jour, il peut associer une ancienne page à un script récent.
+    """
+
+    def file_response(self, *args: Any, **kwargs: Any) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description="Agent IA de veille des offres IT en France : matching CV/offres explicable.",
 )
 app.include_router(jobs_router)
+app.include_router(profile_router)
+# Interface web (HTML/JS sans étape de build), servie par l'API.
+app.mount("/ui", WebFiles(directory=Path(__file__).parent / "web", html=True), name="ui")
+
+
+@app.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    return RedirectResponse(url="/ui/")
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])

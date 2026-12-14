@@ -1,0 +1,111 @@
+# Ressources proposées quand le profil a des lacunes par rapport aux offres.
+#
+# skills         : ressources pour apprendre une compétence (clé = nom dans skills.yaml).
+# certifications : certifications reconnues par famille de métiers (familles de
+#                  app/processing/categorize.py), proposées si le profil n'en a aucune
+#                  en lien avec les postes visés.
+# general        : pistes valables pour toute compétence.
+#
+# Liens vers des pages officielles et stables. free = gratuit.
+
+general:
+  - {title: "Mon Compte Formation (CPF) : formations et certifications finançables", provider: "Caisse des Dépôts", url: "https://www.moncompteformation.gouv.fr/", free: true}
+  - {title: "FUN MOOC : cours en ligne des universités et écoles françaises", provider: "FUN", url: "https://www.fun-mooc.fr/", free: true}
+
+skills:
+  Python:
+    - {title: "Tutoriel officiel Python (en français)", provider: "Python Software Foundation", url: "https://docs.python.org/fr/3/tutorial/", free: true}
+    - {title: "Certification PCEP (Python niveau débutant)", provider: "Python Institute", url: "https://pythoninstitute.org/pcep", free: false, certification: true}
+  SQL:
+    - {title: "SQLBolt : exercices SQL interactifs", provider: "SQLBolt", url: "https://sqlbolt.com/", free: true}
+  Git:
+    - {title: "Pro Git (livre officiel, en français)", provider: "git-scm.com", url: "https://git-scm.com/book/fr/v2", free: true}
+  Docker:
+    - {title: "Docker : prise en main officielle", provider: "Docker", url: "https://docs.docker.com/get-started/", free: true}
+  Kubernetes:
+    - {title: "Tutoriels Kubernetes", provider: "kubernetes.io", url: "https://kubernetes.io/fr/docs/tutorials/", free: true}
+    - {title: "Certification CKA", provider: "Linux Foundation", url: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/", free: false, certification: true}
+  AWS:
+    - {title: "AWS Skill Builder (cours gratuits)", provider: "AWS", url: "https://skillbuilder.aws/", free: true}
+    - {title: "Certification AWS Cloud Practitioner", provider: "AWS", url: "https://aws.amazon.com/certification/certified-cloud-practitioner/", free: false, certification: true}
+  Azure:
+    - {title: "Microsoft Learn : parcours Azure", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/training/azure/", free: true}
+    - {title: "Certification AZ-900 Azure Fundamentals", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-fundamentals/", free: false, certification: true}
+  GCP:
+    - {title: "Google Cloud Skills Boost", provider: "Google", url: "https://www.cloudskillsboost.google/", free: true}
+  Terraform:
+    - {title: "Tutoriels Terraform", provider: "HashiCorp", url: "https://developer.hashicorp.com/terraform/tutorials", free: true}
+  CI/CD:
+    - {title: "Documentation GitHub Actions", provider: "GitHub", url: "https://docs.github.com/fr/actions", free: true}
+  Linux:
+    - {title: "Linux Journey", provider: "linuxjourney.com", url: "https://linuxjourney.com/", free: true}
+    - {title: "Certifications LPI (Linux Essentials, LPIC-1)", provider: "LPI", url: "https://www.lpi.org/", free: false, certification: true}
+  JavaScript:
+    - {title: "MDN : apprendre le développement web", provider: "Mozilla", url: "https://developer.mozilla.org/fr/docs/Learn", free: true}
+  HTML:
+    - {title: "MDN : apprendre le développement web", provider: "Mozilla", url: "https://developer.mozilla.org/fr/docs/Learn", free: true}
+  CSS:
+    - {title: "MDN : apprendre le développement web", provider: "Mozilla", url: "https://developer.mozilla.org/fr/docs/Learn", free: true}
+  TypeScript:
+    - {title: "TypeScript Handbook", provider: "Microsoft", url: "https://www.typescriptlang.org/docs/handbook/intro.html", free: true}
+  React:
+    - {title: "Apprendre React (documentation officielle)", provider: "react.dev", url: "https://react.dev/learn", free: true}
+  Java:
+    - {title: "Apprendre Java", provider: "Oracle (dev.java)", url: "https://dev.java/learn/", free: true}
+  Pandas:
+    - {title: "Pandas : bien démarrer", provider: "pandas.pydata.org", url: "https://pandas.pydata.org/docs/getting_started/index.html", free: true}
+  Machine Learning:
+    - {title: "Kaggle Learn : cours pratiques data et ML", provider: "Kaggle", url: "https://www.kaggle.com/learn", free: true}
+  Scikit-learn:
+    - {title: "Tutoriels scikit-learn", provider: "scikit-learn.org", url: "https://scikit-learn.org/stable/tutorial/index.html", free: true}
+  Spark:
+    - {title: "Spark : quick start", provider: "Apache", url: "https://spark.apache.org/docs/latest/quick-start.html", free: true}
+  dbt:
+    - {title: "dbt Learn", provider: "dbt Labs", url: "https://learn.getdbt.com/", free: true}
+  Power BI:
+    - {title: "Microsoft Learn : Power BI", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/training/powerplatform/power-bi", free: true}
+    - {title: "Certification PL-300 Power BI Data Analyst", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/credentials/certifications/data-analyst-associate/", free: false, certification: true}
+  Excel:
+    - {title: "Formations Microsoft Excel", provider: "Microsoft", url: "https://support.microsoft.com/fr-fr/training", free: true}
+    - {title: "Certification TOSA (bureautique, éligible CPF)", provider: "Isograd", url: "https://www.tosa.org/", free: false, certification: true}
+  VBA:
+    - {title: "Documentation VBA pour Office", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/office/vba/library-reference/concepts/getting-started-with-vba-in-office", free: true}
+  Cybersécurité:
+    - {title: "SecNumacadémie (MOOC de l'ANSSI)", provider: "ANSSI", url: "https://secnumacademie.gouv.fr/", free: true}
+    - {title: "TryHackMe : exercices pratiques", provider: "TryHackMe", url: "https://tryhackme.com/", free: true}
+  Réseaux TCP/IP:
+    - {title: "Cisco Networking Academy", provider: "Cisco", url: "https://www.netacad.com/", free: true}
+  Agile Scrum:
+    - {title: "Le Guide Scrum (officiel, en français)", provider: "scrumguides.org", url: "https://scrumguides.org/", free: true}
+  Tests automatisés:
+    - {title: "Certification ISTQB Fondation (CFTL)", provider: "CFTL", url: "https://www.cftl.fr/", free: false, certification: true}
+
+certifications:
+  developpement:
+    - {title: "Certification PCEP (Python)", provider: "Python Institute", url: "https://pythoninstitute.org/pcep", free: false, why: "Valide les bases d'un langage ; un portfolio GitHub compte autant."}
+  data_ia:
+    - {title: "PL-300 Power BI Data Analyst", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/credentials/certifications/data-analyst-associate/", free: false, why: "Très demandée pour les postes de data analyst."}
+    - {title: "DP-900 Azure Data Fundamentals", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-data-fundamentals/", free: false, why: "Bases de la donnée dans le cloud, accessible sans expérience."}
+  devops_cloud:
+    - {title: "AZ-900 Azure Fundamentals", provider: "Microsoft", url: "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-fundamentals/", free: false, why: "Porte d'entrée vers le cloud, souvent citée dans les offres."}
+    - {title: "AWS Cloud Practitioner", provider: "AWS", url: "https://aws.amazon.com/certification/certified-cloud-practitioner/", free: false, why: "Équivalent AWS de l'AZ-900."}
+    - {title: "CKA (Kubernetes)", provider: "Linux Foundation", url: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/", free: false, why: "Référence pour les postes DevOps confirmés."}
+  infra_reseau:
+    - {title: "CCNA", provider: "Cisco", url: "https://www.netacad.com/", free: false, why: "Certification réseau la plus demandée."}
+    - {title: "Linux Essentials / LPIC-1", provider: "LPI", url: "https://www.lpi.org/", free: false, why: "Valide l'administration Linux."}
+  cybersecurite:
+    - {title: "Attestation SecNumacadémie", provider: "ANSSI", url: "https://secnumacademie.gouv.fr/", free: true, why: "Gratuite et reconnue dans le secteur public."}
+    - {title: "ISC2 Certified in Cybersecurity (CC)", provider: "ISC2", url: "https://www.isc2.org/certifications/cc", free: false, why: "Certification d'entrée en cybersécurité."}
+    - {title: "CompTIA Security+", provider: "CompTIA", url: "https://www.comptia.org/certifications/security", free: false, why: "Référence internationale pour les postes SOC et sécurité."}
+  support:
+    - {title: "Certification Pix", provider: "Pix (service public)", url: "https://pix.fr/", free: true, why: "Certification numérique de l'État, appréciée dans le public."}
+    - {title: "ITIL 4 Foundation", provider: "PeopleCert", url: "https://www.peoplecert.org/", free: false, why: "Standard des services informatiques (support, service desk)."}
+  gestion_projet_si:
+    - {title: "Professional Scrum Master I (PSM I)", provider: "Scrum.org", url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification", free: false, why: "Certification agile la plus citée dans les offres."}
+    - {title: "Professional Scrum Product Owner I (PSPO I)", provider: "Scrum.org", url: "https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification", free: false, why: "Pour les postes de Product Owner."}
+  qa_test:
+    - {title: "ISTQB Testeur certifié Niveau Fondation", provider: "CFTL", url: "https://www.cftl.fr/", free: false, why: "Exigée dans de nombreuses offres de test et recette."}
+
+english:
+  - {title: "EF SET : test d'anglais gratuit en ligne", provider: "EF", url: "https://www.efset.org/fr/", free: true}
+  - {title: "TOEIC", provider: "ETS Global", url: "https://www.etsglobal.org/fr/fr", free: false}

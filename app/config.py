@@ -20,9 +20,28 @@ class Settings(BaseSettings):
     postgres_host: str = "localhost"
     postgres_port: int = 5432
 
+    # Un fournisseur ou une liste essayée dans l'ordre, ex. "ollama,mistral,mock" :
+    # si le premier échoue (quota, service arrêté), le suivant prend le relais.
+    # claude_code (abonnement Claude, usage personnel) | ollama (local, gratuit)
+    # | mistral | anthropic (Claude) | mock (hors ligne, sans chat).
     llm_provider: str = "mock"
+    # Vide : claude-opus-5-5.
     llm_model: str = ""
+    # Vide : le SDK utilise ANTHROPIC_API_KEY ou la connexion `ant auth login`.
     llm_api_key: str = ""
+
+    # Claude Code : vide = recherche automatique (PATH, puis extension VS Code).
+    claude_code_path: str = ""
+    # Vide = modèle par défaut du forfait.
+    claude_code_model: str = ""
+    claude_code_timeout_seconds: float = 300.0
+
+    ollama_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen2.5:3b"
+    # Un modèle local sur processeur peut mettre plusieurs minutes à lire un CV.
+    ollama_timeout_seconds: float = 600.0
+    mistral_api_key: str = ""
+    mistral_model: str = "mistral-small-latest"
 
     # --- Ingestion des offres ---
     http_timeout_seconds: float = 30.0
