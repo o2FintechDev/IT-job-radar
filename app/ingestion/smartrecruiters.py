@@ -91,12 +91,14 @@ class SmartRecruitersSource(JobSource):
     ) -> Iterator[RawJob]:
         returned = 0
         offset = 0
+        listed: set[str] = set()
         while returned < limit:
             response = client.get(
                 self._api, params={"limit": PAGE_SIZE, "offset": offset, "country": "fr"}
             )
             raise_for_status(response, self.name)
             postings = response.json().get("content", [])
+            listed.update(str(posting["id"]) for posting in postings)
             for posting in postings:
                 if returned >= limit:
                     return
@@ -113,5 +115,6 @@ class SmartRecruitersSource(JobSource):
                 yield to_raw_job(self.name, self._company_name, detail.json())
                 returned += 1
             if len(postings) < PAGE_SIZE:
+                self.open_ids = listed
                 return
             offset += PAGE_SIZE

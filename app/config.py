@@ -50,6 +50,14 @@ class Settings(BaseSettings):
     sync_published_since_days: int = 30
     sync_max_jobs_per_source: int = 1000
 
+    # --- Sélection quotidienne ---
+    daily_offers: int = 5
+    # Note minimum (sur 100) : mieux vaut 3 bonnes offres que 5 dont 2 hors sujet.
+    daily_min_score: float = 60.0
+    daily_max_per_company: int = 2
+    # Sans réponse après ce nombre de jours, une candidature est à relancer.
+    follow_up_days: int = 10
+
     @property
     def database_url(self) -> str:
         # URL.create échappe les caractères spéciaux (@, :, /...) du mot de passe.

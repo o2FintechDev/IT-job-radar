@@ -3,6 +3,7 @@
 from datetime import UTC, datetime
 
 import httpx
+import pytest
 
 from app.ingestion import smartrecruiters
 from app.ingestion.bpce_opendata import IT_INDUSTRIES, BpceOpenDataSource, parse_date
@@ -230,6 +231,48 @@ def test_talentsoft_rss_parses_items_and_deduplicates_across_feeds():
     assert territorial.contract == "Emploi ouvert aux titulaires et aux contractuels"
     assert jobs[1].company is None  # employeur absent du flux pour les ministères
     assert source.prefiltered_it
+
+
+def group_source(handler) -> TalentsoftRssSource:
+    return TalentsoftRssSource(
+        "groupe",
+        "https://groupe.example.org",
+        [{"query": "Rss_JobRegion=212", "region": "Occitanie"}],
+        company_name="Groupe",
+        subsidiaries=[{"name": "Filiale", "base_url": "https://filiale.example.org"}],
+        client=make_client(handler),
+    )
+
+
+def rss_item(job_id: str) -> str:
+    return f"<item><title>{job_id} - Data Analyst</title></item>"
+
+
+def test_talentsoft_group_prefers_the_subsidiary_name_and_keeps_the_feed_region():
+    def handler(request: httpx.Request) -> httpx.Response:
+        ids = ["2026-1"] if request.url.host.startswith("filiale") else ["2026-1", "2026-2"]
+        items = "".join(rss_item(job_id) for job_id in ids)
+        return httpx.Response(200, content=f"<rss><channel>{items}</channel></rss>")
+
+    jobs = fetch_all(group_source(handler))
+    assert [(j.source_job_id, j.company, j.region) for j in jobs] == [
+        ("2026-1", "Filiale", None),
+        ("2026-2", "Groupe", "Occitanie"),
+    ]
+
+
+def test_talentsoft_group_survives_a_broken_subsidiary():
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host.startswith("filiale"):
+            return httpx.Response(404)
+        return httpx.Response(200, content=f"<rss><channel>{rss_item('2026-2')}</channel></rss>")
+
+    assert [j.company for j in fetch_all(group_source(handler))] == ["Groupe"]
+
+
+def test_talentsoft_group_fails_when_every_site_is_down():
+    with pytest.raises(httpx.HTTPStatusError):
+        fetch_all(group_source(lambda request: httpx.Response(404)))
 
 
 def test_talentsoft_title_and_address_parsing():

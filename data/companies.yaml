@@ -3,15 +3,20 @@
 # Ajouter une entreprise = ajouter une entrée. Champs :
 #   key   : identifiant unique de la source (minuscules, sans espaces)
 #   name  : nom affiché
-#   ats   : smartrecruiters | ashby | greenhouse | lever | talentsoft_rss | bpce_opendata
+#   ats   : smartrecruiters | ashby | greenhouse | lever | talentsoft_rss | bpce_opendata |
+#           sitemap | successfactors | avature | talentry | capgemini |
+#           phenom | accenture | schneider | astek | teamtailor | viveris | pwc | synanto |
+#           michael_page | lhh | successfactors_tiles | bouygues_telecom | sfr
 #   board : identifiant de l'entreprise chez l'ATS (dans l'adresse de sa page carrière)
 #   tags  : gros_recruteur (recrute massivement), croissance (investit, lève des fonds),
 #           leader (leader de son marché), public (fonction publique)
 #
 # Vérifié le 08/12/2026 : chaque `board` répond avec des offres.
-# Non couverts (protection anti-robots ou API fermée) : Airbus, Air Liquide, Thales,
-# Safran, Capgemini, Orange, EDF, BNP Paribas, Société Générale, AXA, Accenture,
-# Schneider Electric, CGI, SNCF. Pour eux : alertes e-mail de leur site carrière.
+# Non couverts (accès automatique refusé, vérifié le 14/12/2026) : Cadremploi, Airbus (refus
+# intermittents), Air Liquide, Safran, BNP Paribas, CGI, Néosoft, Valeo. O2MAX ne publie
+# aucune offre sur son site. Télécoms écartés : Nokia, Ericsson, XpFibre (quelques offres),
+# Circet (chantiers), Transatel (refus), TDF, Axione et Linkt (pas de liste lisible). Pour eux : alertes e-mail du site,
+# puis bouton « Ajouter une offre ».
 
 sources:
   # --- Secteur public : État, collectivités territoriales, hôpitaux ---------------
@@ -23,19 +28,19 @@ sources:
     tags: [public]
     # Famille « Numérique » (3522) x chaque région : 20 offres récentes par flux.
     feeds:
-      - Rss_JobFamily=3522&Rss_JobRegion=198 # Auvergne-Rhône-Alpes
-      - Rss_JobFamily=3522&Rss_JobRegion=200 # Bourgogne-Franche-Comté
-      - Rss_JobFamily=3522&Rss_JobRegion=201 # Bretagne
-      - Rss_JobFamily=3522&Rss_JobRegion=202 # Centre-Val de Loire
-      - Rss_JobFamily=3522&Rss_JobRegion=204 # Corse
-      - Rss_JobFamily=3522&Rss_JobRegion=196 # Grand Est
-      - Rss_JobFamily=3522&Rss_JobRegion=213 # Hauts-de-France
-      - Rss_JobFamily=3522&Rss_JobRegion=208 # Île-de-France
-      - Rss_JobFamily=3522&Rss_JobRegion=199 # Normandie
-      - Rss_JobFamily=3522&Rss_JobRegion=197 # Nouvelle-Aquitaine
-      - Rss_JobFamily=3522&Rss_JobRegion=209 # Occitanie
-      - Rss_JobFamily=3522&Rss_JobRegion=214 # Pays de la Loire
-      - Rss_JobFamily=3522&Rss_JobRegion=217 # Provence-Alpes-Côte d'Azur
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=198", region: "Auvergne-Rhône-Alpes" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=200", region: "Bourgogne-Franche-Comté" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=201", region: "Bretagne" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=202", region: "Centre-Val de Loire" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=204", region: "Corse" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=196", region: "Grand Est" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=213", region: "Hauts-de-France" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=208", region: "Île-de-France" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=199", region: "Normandie" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=197", region: "Nouvelle-Aquitaine" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=209", region: "Occitanie" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=214", region: "Pays de la Loire" }
+      - { query: "Rss_JobFamily=3522&Rss_JobRegion=217", region: "Provence-Alpes-Côte d'Azur" }
       - Rss_JobFamily=3522&Rss_JobRegion=205 # DOM
 
   # --- ESN et ingénierie : les plus gros recruteurs IT -----------------------------
@@ -43,19 +48,189 @@ sources:
   - { key: alten, name: Alten, ats: smartrecruiters, board: alten, tags: [gros_recruteur] }
   - { key: sopra_steria, name: Sopra Steria, ats: smartrecruiters, board: SopraSteria1, tags: [gros_recruteur, leader] }
   - { key: devoteam, name: Devoteam, ats: smartrecruiters, board: devoteam, tags: [gros_recruteur] }
+  - { key: inetum, name: Inetum, ats: smartrecruiters, board: Inetum2, tags: [gros_recruteur] }
+  - { key: talan, name: Talan, ats: smartrecruiters, board: Talan, tags: [gros_recruteur] }
+  - { key: wavestone, name: Wavestone, ats: smartrecruiters, board: Wavestone1, tags: [gros_recruteur] }
+  - { key: meritis, name: Meritis, ats: smartrecruiters, board: Meritis, tags: [gros_recruteur] }
+  - { key: citech, name: CITECH, ats: smartrecruiters, board: CITECH, tags: [gros_recruteur] }
+  - { key: sia, name: Sia, ats: smartrecruiters, board: Sia, tags: [croissance] }
+  - { key: everience, name: Everience, ats: smartrecruiters, board: EVERIENCE, tags: [gros_recruteur] }
+  - { key: septeo, name: Septeo, ats: smartrecruiters, board: Septeo, tags: [croissance] }
+  - { key: astek, name: Astek, ats: astek, base_url: "https://astekjob.fr", tags: [gros_recruteur] }
+  - { key: smile, name: Smile, ats: teamtailor, base_url: "https://jobs.smile.eu" }
+  - { key: viveris, name: Viveris, ats: viveris, base_url: "https://www.viveris.fr" }
+  - { key: synanto, name: Synanto, ats: synanto, base_url: "https://synanto.fr" }
+  - { key: pwc, name: PwC, ats: pwc, base_url: "https://carrieres.pwc.fr/fr", tags: [leader] }
+  - { key: capgemini, name: Capgemini, ats: capgemini, base_url: "https://www.capgemini.com", tags: [gros_recruteur, leader] }
+  - { key: accenture, name: Accenture, ats: accenture, base_url: "https://www.accenture.com/fr-fr", tags: [gros_recruteur, leader] }
+  - { key: atos, name: Atos, ats: successfactors, base_url: "https://jobs.atos.net", tags: [gros_recruteur] }
+  - { key: worldline, name: Worldline, ats: sitemap, base_url: "https://jobs.worldline.com", tags: [leader] }
+
+  # --- Télécoms et hébergement ---------------------------------------------------------
+  - { key: orange, name: Orange, ats: phenom, base_url: "https://orange.jobs/fr/fr", tags: [gros_recruteur, leader] }
+  - { key: bouygues_telecom, name: Bouygues Telecom, ats: bouygues_telecom, base_url: "https://www.corporate.bouyguestelecom.fr/travailler-ensemble/nos-offres", tags: [gros_recruteur, leader] }
+  - { key: sfr, name: SFR, ats: sfr, base_url: "https://recrutement.sfr.com", tags: [leader] }
+  - { key: free, name: Free (groupe iliad), ats: smartrecruiters, board: Iliad-Free, tags: [gros_recruteur, leader] }
+  - { key: scaleway, name: Scaleway, ats: lever, board: scaleway, tags: [croissance] }
+  - { key: ovhcloud, name: OVHcloud, ats: successfactors_tiles, base_url: "https://careers.ovhcloud.com", tags: [leader] }
+  - { key: eutelsat, name: Eutelsat, ats: successfactors_tiles, base_url: "https://careers.eutelsat.com", tags: [leader] }
+  - { key: sewan, name: Sewan, ats: smartrecruiters, board: Sewan, tags: [croissance] }
+  - { key: sogetrel, name: Sogetrel, ats: smartrecruiters, board: Sogetrel }
+
+  # --- Transport et énergie ------------------------------------------------------------
+  - key: geodis
+    name: Geodis
+    ats: talentsoft_rss
+    base_url: https://injob.geodis.com
+    tags: [leader]
+    feeds:
+      - Rss_Profile=20886 # Digital & Technologie
+  - { key: sncf, name: SNCF, ats: talentry, base_url: "https://emploi.sncf.com", tags: [leader, gros_recruteur] }
+  - key: air_france
+    name: Air France
+    ats: talentsoft_rss
+    base_url: https://recrutement.airfrance.com
+    prefiltered_it: true
+    tags: [leader]
+    feeds: # Digital, Systèmes d'informations, Infrastructures & Production informatique
+      - Rss_JobFamily=3377
+      - Rss_JobFamily=3387
+      - Rss_Profile=3405
+  - key: edf
+    name: EDF
+    ats: talentsoft_rss
+    base_url: https://edf-recrute.talent-soft.com
+    tags: [leader, gros_recruteur]
+    feeds: # Informatique, Numérique et DATA, DATA et statistiques, Cybersécurité
+      - Rss_Specialisation=35015
+      - { query: "Rss_Specialisation=35015&Rss_JobRegion=208", region: "Île-de-France" }
+      - Rss_Specialisation=35024
+      - Rss_Specialisation=35002
+      - Rss_Specialisation=35001
+  - { key: totalenergies, name: TotalEnergies, ats: avature, base_url: "https://jobs.totalenergies.com/fr_FR/careers", tags: [leader] }
+  - { key: engie, name: Engie, ats: sitemap, base_url: "https://jobs.engie.com", tags: [leader] }
+  - { key: sanef, name: Sanef, ats: talentsoft_rss, base_url: "https://recrutement.sanef.com", prefiltered_it: true, feeds: [Rss_Profile=2606] }
+
+  # --- Industrie, construction et distribution ---------------------------------------------
+  - { key: vinci, name: Vinci, ats: sitemap, base_url: "https://jobs.vinci.com", include: /en/job/, tags: [leader, gros_recruteur] }
+  - key: dassault_aviation
+    name: Dassault Aviation
+    ats: talentsoft_rss
+    base_url: https://dassault-aviation-cand.talent-soft.com
+    prefiltered_it: true
+    tags: [leader]
+    feeds: # Système d'information, Sécurité du système d'information
+      - Rss_JobFamily=5817
+      - Rss_Profile=5877
+  - key: cea
+    name: CEA
+    ats: talentsoft_rss
+    base_url: https://www.emploi.cea.fr
+    tags: [leader]
+    feeds: # Systèmes d'information, Mathématiques et logiciel
+      - Rss_Profile=1909
+      - Rss_Profile=1898
+  - { key: alstom, name: Alstom, ats: successfactors, base_url: "https://jobsearch.alstom.com", tags: [leader] }
+  - { key: arkema, name: Arkema, ats: successfactors, base_url: "https://jobs.arkema.com" }
+  - { key: idemia, name: Idemia, ats: successfactors, base_url: "https://careers.idemia.com" }
+  - { key: thales, name: Thales, ats: phenom, base_url: "https://careers.thalesgroup.com/fr/fr", tags: [gros_recruteur, leader] }
+  - { key: schneider, name: Schneider Electric, ats: schneider, base_url: "https://careers.se.com", tags: [leader] }
+  - { key: ingenico, name: Ingenico, ats: successfactors, base_url: "https://jobs.ingenico.com" }
+  - { key: essilorluxottica, name: EssilorLuxottica, ats: successfactors, base_url: "https://careers.essilorluxottica.com", tags: [leader] }
+  - { key: servier, name: Servier, ats: sitemap, base_url: "https://jobs.servier.com" }
+  - { key: sanofi, name: Sanofi, ats: sitemap, base_url: "https://jobs.sanofi.com", include: /en/job/, tags: [leader] }
+  - { key: loreal, name: L'Oréal, ats: sitemap, base_url: "https://careers.loreal.com", include: /en/job/, tags: [leader] }
+  - { key: veolia, name: Veolia, ats: sitemap, base_url: "https://jobs.veolia.com", include: /fr/emploi/, tags: [leader] }
+  - { key: decathlon, name: Decathlon, ats: sitemap, base_url: "https://joinus.decathlon.fr", include: /fr/annonce/, french_only: true, tags: [leader] }
+
+  # --- Assurance et mutuelles -----------------------------------------------------------------
+  - { key: axa, name: AXA France, ats: sitemap, base_url: "https://recrutement.axa.fr", include: /emploi/, french_only: true, tags: [leader] }
+  - key: maif
+    name: MAIF
+    ats: talentsoft_rss
+    base_url: https://recrutement.maif.fr
+    prefiltered_it: true
+    feeds: # Data, Systèmes d'information
+      - Rss_JobFamily=3777
+      - Rss_JobFamily=2813
+  - { key: matmut, name: Matmut, ats: talentsoft_rss, base_url: "https://recrutement.matmut.fr", prefiltered_it: true, feeds: [Rss_JobFamily=2499] }
+  - { key: mnt, name: MNT, ats: talentsoft_rss, base_url: "https://recrutement.mnt.fr", prefiltered_it: true, feeds: [Rss_JobFamily=3227] }
 
   # --- Banque : leaders du marché ----------------------------------------------------
   - key: bpce
     name: Groupe BPCE
     ats: bpce_opendata
     tags: [leader, gros_recruteur]
+  # Filtres : Rss_Profile 170477 = « IT, Digital et Data », 170474 = « Gestion de projet »,
+  # Rss_JobCountry 79 = France, Rss_Contract 577 = CDI. Autres filtres : page
+  # /offre-de-emploi/tous-les-flux-rss.aspx de chaque site.
+  # CACEIS : pas lu directement (certificat du site mal installé), mais ses offres en
+  # France figurent sur le portail du groupe. Idem pour Indosuez (aucune offre IT en France
+  # le 14/12/2026).
   - key: credit_agricole
     name: Crédit Agricole
     ats: talentsoft_rss
-    base_url: https://casa-recrute.talent-soft.com
+    base_url: https://casa-recrute.talent-soft.com # alimente groupecreditagricole.jobs
+    tags: [leader, gros_recruteur]
+    subsidiaries: # lues en premier : l'offre porte le nom de la filiale
+      - name: LCL
+        base_url: https://offres-emploi.lcl.com
+        feeds:
+          - Rss_Profile=170477&Rss_JobCountry=79
+          - Rss_Profile=170477&Rss_JobCountry=79&Rss_Contract=577
+          - Rss_Profile=170474&Rss_JobCountry=79
+      - name: Crédit Agricole CIB
+        base_url: https://jobs.ca-cib.com
+        feeds:
+          - Rss_Profile=170477&Rss_JobCountry=79
+          - Rss_Profile=170477&Rss_JobCountry=79&Rss_Contract=577
+          - Rss_Profile=170474&Rss_JobCountry=79
+      - name: Amundi
+        base_url: https://jobs.amundi.com
+        feeds:
+          - Rss_Profile=170477&Rss_JobCountry=79
+          - Rss_Profile=170477&Rss_JobCountry=79&Rss_Contract=577
+          - Rss_Profile=170474&Rss_JobCountry=79
+      - name: Indosuez Wealth Management
+        base_url: https://jobs.ca-indosuez.com
+        feeds:
+          - Rss_Profile=170477&Rss_JobCountry=79
+    feeds:
+      - { query: "Rss_Profile=170477&Rss_JobRegion=218", region: "Auvergne-Rhône-Alpes" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=200", region: "Bourgogne-Franche-Comté" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=201", region: "Bretagne" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=202", region: "Centre-Val de Loire" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=204", region: "Corse" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=203", region: "Grand Est" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=215", region: "Hauts-de-France" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=199", region: "Normandie" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=197", region: "Nouvelle-Aquitaine" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=212", region: "Occitanie" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=214", region: "Pays de la Loire" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=217", region: "Provence-Alpes-Côte d'Azur" }
+      - { query: "Rss_Profile=170477&Rss_JobRegion=208", region: "Île-de-France" }
+      # Île-de-France : plus de 20 offres, donc détail par département puis CDI seuls.
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=284", region: "Île-de-France" } # Paris
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=284&Rss_Contract=577", region: "Île-de-France" }
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=289", region: "Île-de-France" } # Yvelines
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=289&Rss_Contract=577", region: "Île-de-France" }
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=282", region: "Île-de-France" } # Essonne
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=283", region: "Île-de-France" } # Hauts-de-Seine
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=283&Rss_Contract=577", region: "Île-de-France" }
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=287", region: "Île-de-France" } # Val-de-Marne
+      - { query: "Rss_Profile=170477&Rss_JobDepartment=287&Rss_Contract=577", region: "Île-de-France" }
+      - Rss_Profile=170474&Rss_JobCountry=79
+
+  - key: arkea
+    name: Crédit Mutuel Arkéa
+    ats: talentsoft_rss
+    base_url: https://recrutement.arkea.com
     tags: [leader]
-    # Un seul flux (20 dernières offres, tous métiers) : couverture IT partielle.
-    feeds: [""]
+    feeds: # IT / Ingénierie, Data, Projets / Études / MOA
+      - Rss_Profile=2271
+      - Rss_Profile=2285
+      - Rss_Profile=2279
+  - { key: societe_generale, name: Société Générale, ats: sitemap, base_url: "https://careers.societegenerale.com", include: /offres-d-emploi/, french_only: true, tags: [leader, gros_recruteur] }
 
   # --- Tech en croissance : levées de fonds, forte embauche -------------------------
   - { key: mistral_ai, name: Mistral AI, ats: ashby, board: mistral.ai, tags: [croissance, leader] }
@@ -64,6 +239,8 @@ sources:
   - { key: alan, name: Alan, ats: ashby, board: alan, tags: [croissance] }
   - { key: back_market, name: Back Market, ats: ashby, board: backmarket, tags: [croissance] }
   - { key: ledger, name: Ledger, ats: ashby, board: ledger, tags: [croissance] }
+  - { key: ubisoft, name: Ubisoft, ats: smartrecruiters, board: Ubisoft2, tags: [leader] }
+  - { key: believe, name: Believe, ats: smartrecruiters, board: Believe, tags: [croissance] }
   - { key: datadog, name: Datadog, ats: greenhouse, board: datadog, tags: [croissance, leader] }
   - { key: mirakl, name: Mirakl, ats: greenhouse, board: mirakl, tags: [croissance] }
   - { key: dataiku, name: Dataiku, ats: greenhouse, board: dataiku, tags: [croissance] }
@@ -71,3 +248,7 @@ sources:
   - { key: pigment, name: Pigment, ats: lever, board: pigment, tags: [croissance] }
   - { key: swile, name: Swile, ats: lever, board: swile, tags: [croissance] }
   - { key: blablacar, name: BlaBlaCar, ats: lever, board: blablacar, tags: [leader] }
+
+  # --- Cabinets de recrutement ------------------------------------------------------------
+  - { key: michael_page, name: Michael Page, ats: michael_page, base_url: "https://www.michaelpage.fr" }
+  - { key: lhh, name: LHH, ats: lhh, base_url: "https://www.lhh.com" }

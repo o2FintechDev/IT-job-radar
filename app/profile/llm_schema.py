@@ -24,6 +24,27 @@ from app.profile.schema import (
 UNKNOWN = "Chaîne vide si l'information n'est pas écrite."
 
 
+class LlmOffer(BaseModel):
+    """Offre d'emploi lue dans un texte collé ou dans la page d'un site."""
+
+    title: str = Field(description="Intitulé exact du poste, sans (H/F). Vide si aucune offre")
+    company: str = Field(description="Employeur")
+    location: str = Field(description="Ville, avec code postal ou département s'il est écrit")
+    contract: str = Field(
+        description="CDI, CDD, Stage, Alternance, Freelance, Intérim, Fonction publique ou VIE"
+    )
+    salary: str = Field(description="Salaire, recopié")
+    published_on: str = Field(description="Date de publication AAAA-MM-JJ si elle est écrite")
+    first_words: str = Field(
+        description="Les 6 premiers mots de la description de l'offre (après les menus et les "
+        "formulaires), recopiés à l'identique"
+    )
+    last_words: str = Field(
+        description="Les 6 derniers mots de la description de l'offre (avant les boutons et les "
+        "autres offres), recopiés à l'identique"
+    )
+
+
 class LlmIdentity(BaseModel):
     first_name: str
     last_name: str

@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from app.db.models import DataQualityIssue, Job
 from app.ingestion.base import JobSource, RawJob
 from app.ingestion.sample_source import SampleSource
-from app.jobs.sync_jobs import sync_source
+from app.jobs.sync_jobs import known_ids, sync_source
 
 
 class StaticSource(JobSource):
@@ -115,12 +115,12 @@ def test_unconfigured_source_is_skipped(db_session):
     assert report.fetched == 0
 
 
-def test_failing_source_reports_error_and_rolls_back(db_session):
+def test_failing_source_reports_error_and_keeps_offers_already_read(db_session):
     report = sync_source(db_session, FailingSource(), since_days=7, limit=10)
 
     assert report.error == "RuntimeError: API indisponible"
     assert (
-        db_session.scalar(select(func.count()).select_from(Job).where(Job.source == "broken")) == 0
+        db_session.scalar(select(func.count()).select_from(Job).where(Job.source == "broken")) == 1
     )
 
 
@@ -148,3 +148,42 @@ def test_known_ids_are_passed_to_the_source(db_session):
     sync_source(db_session, source, since_days=7, limit=10)
 
     assert received == [frozenset(), frozenset({"R1"})]
+
+
+def open_jobs(session) -> list[str]:
+    stmt = select(Job.source_job_id).where(Job.source == "ent", Job.closed_at.is_(None))
+    return sorted(session.scalars(stmt))
+
+
+def test_offers_removed_from_the_site_are_closed(db_session):
+    source = StaticSource("ent", [raw("ent", "E1"), raw("ent", "E2")])
+    sync_source(db_session, source, since_days=7, limit=10)
+    source.open_ids = None  # liste partielle
+    assert sync_source(db_session, source, since_days=7, limit=10).closed == 0
+    source.open_ids = set()  # incident : liste vide
+    assert sync_source(db_session, source, since_days=7, limit=10).closed == 0
+    source.open_ids = {"E2"}
+    assert sync_source(db_session, source, since_days=7, limit=10).closed == 1
+    assert open_jobs(db_session) == ["E2"]
+
+
+def test_skipped_offers_are_remembered(db_session):
+    source = StaticSource("ent", [raw("ent", "E1")])
+    source.skipped_ids = {"E9"}
+    sync_source(db_session, source, since_days=7, limit=10)
+    sync_source(db_session, source, since_days=7, limit=10)  # déjà retenue : sans erreur
+    assert known_ids(db_session, "ent") == {"E1", "E9"}
+
+
+def test_republished_offer_replaces_the_removed_one(db_session):
+    source = StaticSource("ent", [raw("ent", "E1"), raw("ent", "E2"), raw("ent", "E3")])
+    assert sync_source(db_session, source, since_days=7, limit=10).duplicates == 2
+    source._jobs = []
+    source.open_ids = {"E2", "E3"}
+    sync_source(db_session, source, since_days=7, limit=10)
+
+    jobs = {j.source_job_id: j for j in db_session.scalars(select(Job).where(Job.source == "ent"))}
+    originals = [key for key in ("E2", "E3") if jobs[key].duplicate_of_id is None]
+    assert len(originals) == 1
+    other = jobs["E3" if originals == ["E2"] else "E2"]
+    assert other.duplicate_of_id == jobs[originals[0]].id

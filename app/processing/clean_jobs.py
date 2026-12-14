@@ -6,6 +6,8 @@ import hashlib
 import html
 import re
 import unicodedata
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from app.ingestion.base import RawJob
@@ -40,7 +42,7 @@ def normalize_text(text: str | None) -> str:
 
 # Variantes longues (F/H/X) d'abord, sinon "F/H" serait retiré seul en laissant "/X".
 _GENDER_MARKERS = re.compile(
-    r"[\(\[]?\s*\b(h\s*/\s*f\s*/\s*x|f\s*/\s*h\s*/\s*x|h\s*/\s*f|f\s*/\s*h|m\s*/\s*f)\b\s*[\)\]]?",
+    r"[\(\[]?\s*\b([hfm]\s*/\s*[hfm](\s*/\s*(?:x|nb|n|d|m|f|h))?)\b\s*[\)\]]?",
     re.IGNORECASE,
 )
 
@@ -91,7 +93,8 @@ def normalize_contract(contract: str | None, title: str = "") -> str | None:
     return None
 
 
-_YEARS = re.compile(r"(\d+)\s*(an|ans|annee|annees)\b")
+# « 2 à 5 ans » : le minimum compte.
+_YEARS = re.compile(r"(\d+)(?:\s*(?:a|et|ou)?\s+\d+)?\s*(?:an|ans|annee|annees)\b")
 _MONTHS = re.compile(r"(\d+)\s*mois\b")
 
 
@@ -100,7 +103,7 @@ def parse_experience(experience: str | None) -> int | None:
     text = normalize_text(experience)
     if not text:
         return None
-    if "debutant" in text or "sans experience" in text:
+    if any(word in text for word in ("debutant", "sans experience", "moins de", "jeune diplome")):
         return 0
     if match := _YEARS.search(text):
         return int(match.group(1))
@@ -209,6 +212,14 @@ _REGION_BY_NORMALIZED_NAME.update(
     }
 )
 
+CITIES_PATH = Path(__file__).resolve().parents[2] / "data" / "cities.csv"
+
+
+def _expand(match: re.Match[str]) -> str:
+    """« St Denis 93 Cedex » -> « saint denis »."""
+    return {"st": "saint", "ste": "sainte"}.get(match.group(0), "")
+
+
 # Grandes villes : région quand seule la ville est connue (« Paris, France »).
 CITY_REGIONS: dict[str, str] = {
     "paris": "Île-de-France", "la defense": "Île-de-France", "boulogne billancourt":
@@ -216,6 +227,8 @@ CITY_REGIONS: dict[str, str] = {
     "Île-de-France", "courbevoie": "Île-de-France", "puteaux": "Île-de-France",
     "saint denis": "Île-de-France", "nanterre": "Île-de-France", "massy": "Île-de-France",
     "velizy": "Île-de-France", "guyancourt": "Île-de-France", "saclay": "Île-de-France",
+    "montrouge": "Île-de-France", "villejuif": "Île-de-France", "saint quentin en yvelines":
+    "Île-de-France", "valence": "Auvergne-Rhône-Alpes",
     "lyon": "Auvergne-Rhône-Alpes", "grenoble": "Auvergne-Rhône-Alpes",
     "clermont ferrand": "Auvergne-Rhône-Alpes", "annecy": "Auvergne-Rhône-Alpes",
     "marseille": "Provence-Alpes-Côte d'Azur", "nice": "Provence-Alpes-Côte d'Azur",
@@ -239,9 +252,23 @@ def normalize_region(region: str | None) -> str | None:
     return _REGION_BY_NORMALIZED_NAME.get(normalize_text(region))
 
 
+@lru_cache
+def _all_cities() -> dict[str, str]:
+    lines = CITIES_PATH.read_text(encoding="utf-8").splitlines()
+    return dict(line.split(";") for line in lines if not line.startswith("#"))
+
+
 def region_from_city(location: str | None) -> str | None:
+    """Grande ville citée dans le texte, sinon lieu réduit au nom d'une commune."""
     padded = f" {normalize_text(location)} "
-    return next((region for city, region in CITY_REGIONS.items() if f" {city} " in padded), None)
+    for city, region in CITY_REGIONS.items():
+        if f" {city} " in padded:
+            return region
+    for part in re.split(r"[,;()|]|\s-\s", location or ""):
+        name = re.sub(r"\b(\d+|cedex|st|ste)\b", _expand, normalize_text(part))
+        if region := _all_cities().get(" ".join(name.split())):
+            return region
+    return None
 
 
 def clean_location(location: str | None) -> str | None:

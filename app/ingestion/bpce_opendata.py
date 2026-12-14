@@ -98,6 +98,8 @@ class BpceOpenDataSource(JobSource):
             if record.get("country") in (None, "France") and record.get("referencenumber"):
                 by_reference.setdefault(str(record["referencenumber"]), []).append(record)
 
+        # Le site répond « OK » même pour une offre retirée : seule cette liste fait foi.
+        self.open_ids = set(by_reference)
         returned = 0
         for records in by_reference.values():
             if returned >= limit:
