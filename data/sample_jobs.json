@@ -1,0 +1,97 @@
+[
+  {
+    "source_job_id": "S-001",
+    "title": "Développeur Python / FastAPI (H/F)",
+    "company": "Nébula Data",
+    "location": "75 - Paris 9e Arrondissement",
+    "postal_code": "75009",
+    "contract": "Contrat à durée indéterminée",
+    "experience": "3 An(s)",
+    "salary": "Annuel de 45000,00 Euros à 55000,00 Euros",
+    "description": "<p>Au sein de l'équipe produit, vous développez des API <b>Python</b> avec FastAPI, SQLAlchemy et PostgreSQL. Déploiement sur Kubernetes, CI GitHub Actions. Télétravail 2 jours par semaine.</p>",
+    "url": "https://example.org/offres/S-001",
+    "published_days_ago": 1
+  },
+  {
+    "source_job_id": "S-002",
+    "title": "Data Engineer confirmé - H/F",
+    "company": "Orbitale Conseil",
+    "location": "69 - Lyon 3e Arrondissement",
+    "postal_code": "69003",
+    "contract": "CDI",
+    "experience": "Expérience exigée de 5 An(s)",
+    "description": "Conception de pipelines de données (Airflow, Spark, dbt) sur AWS. Modélisation dans Snowflake. Mode hybride : 3 jours sur site.",
+    "url": "https://example.org/offres/S-002",
+    "published_days_ago": 2
+  },
+  {
+    "source_job_id": "S-003",
+    "title": "Administrateur systèmes et réseaux (F/H)",
+    "company": "Collectivité de Vallon-sur-Loire",
+    "location": "44 - Nantes",
+    "postal_code": "44000",
+    "contract": "CDD",
+    "experience": "Débutant accepté",
+    "description": "Administration du parc Windows Server et Linux, gestion Active Directory, supervision réseau (Cisco, Fortinet). Poste sur site.",
+    "url": "https://example.org/offres/S-003",
+    "published_days_ago": 3
+  },
+  {
+    "source_job_id": "S-004",
+    "title": "Développeur Full Stack React / Node.js - Full remote",
+    "company": "Pixel & Code",
+    "location": "33 - Bordeaux",
+    "postal_code": "33000",
+    "contract": "Freelance",
+    "experience": "2 ans",
+    "salary": "450 EUR par jour",
+    "description": "Mission longue durée : développement d'une application React / TypeScript et d'API Node.js. 100% télétravail possible.",
+    "url": "https://example.org/offres/S-004",
+    "published_days_ago": 4
+  },
+  {
+    "source_job_id": "S-005",
+    "title": "Alternance - Technicien support informatique H/F",
+    "company": "Groupe Hexalis",
+    "location": "31 - Toulouse",
+    "postal_code": "31000",
+    "contract": "Contrat d'apprentissage",
+    "description": "Support utilisateurs niveau 1 et 2, gestion des tickets (GLPI), préparation des postes de travail.",
+    "url": "https://example.org/offres/S-005",
+    "published_days_ago": 5
+  },
+  {
+    "source_job_id": "S-006",
+    "title": "Ingénieur DevOps / SRE (H/F)",
+    "company": "Nébula Data",
+    "location": "92 - Courbevoie",
+    "postal_code": "92400",
+    "contract": "CDI",
+    "experience": "Expérience exigée de 4 An(s)",
+    "description": "Industrialisation des déploiements : Terraform, Kubernetes, Prometheus, GitLab CI. Astreintes ponctuelles. Télétravail partiel.",
+    "url": "https://example.org/offres/S-006",
+    "published_days_ago": 6
+  },
+  {
+    "source_job_id": "S-007",
+    "title": "Stage - Data Analyst",
+    "company": "Orbitale Conseil",
+    "location": "59 - Lille",
+    "postal_code": "59000",
+    "contract": "Stage",
+    "description": "Stage de 6 mois : tableaux de bord Power BI, requêtes SQL, analyses Python (pandas).",
+    "url": "https://example.org/offres/S-007",
+    "published_days_ago": 10
+  },
+  {
+    "source_job_id": "S-008",
+    "title": "Chef de projet SI",
+    "company": null,
+    "location": "13 - Marseille",
+    "postal_code": "13001",
+    "contract": "CDI",
+    "description": "",
+    "url": "https://example.org/offres/S-008",
+    "published_days_ago": 2
+  }
+]

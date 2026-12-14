@@ -89,6 +89,8 @@ class Job(CreatedAtMixin, UpdatedAtMixin, Base):
         Index("ix_jobs_region", "region"),
         Index("ix_jobs_contract_type", "contract_type"),
         Index("ix_jobs_category", "category", postgresql_using="gin"),
+        Index("ix_jobs_fingerprint", "fingerprint"),
+        Index("ix_jobs_duplicate_of_id", "duplicate_of_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -108,6 +110,14 @@ class Job(CreatedAtMixin, UpdatedAtMixin, Base):
     category: Mapped[list[Any]] = mapped_column(JSONB, default=list)
     quality_status: Mapped[str] = mapped_column(Text, default="pending")
     raw_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    # Lien vers l'annonce d'origine.
+    url: Mapped[str | None] = mapped_column(Text)
+    # Empreinte titre + entreprise + région (voir app.processing.clean_jobs.fingerprint).
+    fingerprint: Mapped[str | None] = mapped_column(Text)
+    # Renseigné si la même offre a déjà été vue (autre source ou republication).
+    duplicate_of_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("jobs.id", ondelete="SET NULL")
+    )
 
     skills: Mapped[list["JobSkill"]] = relationship(
         back_populates="job", cascade="all, delete-orphan", passive_deletes=True

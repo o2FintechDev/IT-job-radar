@@ -7,6 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.api.routes_jobs import router as jobs_router
 from app.config import get_settings
 from app.db.session import get_db
 
@@ -32,6 +33,7 @@ app = FastAPI(
     version=settings.app_version,
     description="Agent IA de veille des offres IT en France : matching CV/offres explicable.",
 )
+app.include_router(jobs_router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])

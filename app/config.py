@@ -24,6 +24,13 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_api_key: str = ""
 
+    # --- Ingestion des offres ---
+    http_timeout_seconds: float = 30.0
+    http_user_agent: str = "IT-Job-Radar/0.1 (+https://github.com/o2FintechDev/IT-job-radar)"
+    # Offres publiées depuis 30 jours : une offre d'il y a 3 semaines est souvent encore ouverte.
+    sync_published_since_days: int = 30
+    sync_max_jobs_per_source: int = 1000
+
     @property
     def database_url(self) -> str:
         # URL.create échappe les caractères spéciaux (@, :, /...) du mot de passe.

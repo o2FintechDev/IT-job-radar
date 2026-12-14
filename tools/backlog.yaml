@@ -82,3 +82,44 @@ epics:
           - "200 quand la base répond, 503 sinon"
         tasks:
           - { id: T2.4.1, summary: "Ajouter /health/db et tests" }
+
+  - id: E3
+    summary: "Étape 3 - Collecte des offres (secteur public et sites carrière)"
+    description: "Connecteurs sans compte : flux RSS Talentsoft, open data BPCE, SmartRecruiters, Ashby, Greenhouse, Lever. Filtre IT, normalisation, qualité, déduplication, API /jobs."
+    done:
+      - "make sync-jobs collecte toutes les sources de data/companies.yaml"
+      - "Seules les offres IT sont conservées, sans donnée personnelle"
+      - "Tests pytest et ruff verts"
+    stories:
+      - id: S3.1
+        summary: "En tant que candidate, je veux collecter les offres IT du secteur public et de mes entreprises cibles afin de les retrouver au même endroit"
+        acceptance:
+          - "Une entreprise s'ajoute par une entrée dans data/companies.yaml"
+          - "Limite de débit, nouvelles tentatives sur 429/5xx, User-Agent identifiable"
+          - "Une source en échec n'empêche pas les autres"
+        tasks:
+          - { id: T3.1.1, summary: "Écrire le socle des connecteurs (base.py, http.py, common.py)" }
+          - { id: T3.1.2, summary: "Écrire les connecteurs Talentsoft RSS, BPCE, SmartRecruiters, Ashby, Greenhouse, Lever" }
+          - { id: T3.1.3, summary: "Écrire data/companies.yaml, registry.py et sync_jobs.py" }
+        tests:
+          - id: X3.1
+            summary: "Vérifier la collecte"
+            steps:
+              - action: "Exécuter make sync-jobs"
+                expected: "Résumé par source : offres lues, hors IT, créées, doublons, invalides"
+      - id: S3.2
+        summary: "En tant que candidate, je veux des offres IT normalisées et dédupliquées afin de les comparer quelle que soit leur source"
+        acceptance:
+          - "Offres non IT écartées, familles de métiers IT renseignées"
+          - "Contrat, expérience, télétravail et région normalisés"
+          - "Une même offre vue sur deux sources n'apparaît qu'une fois dans /jobs"
+        tasks:
+          - { id: T3.2.1, summary: "Écrire categorize.py, clean_jobs.py, checks.py et deduplicate.py" }
+          - { id: T3.2.2, summary: "Migration 0002 : url, fingerprint, duplicate_of_id" }
+      - id: S3.3
+        summary: "En tant que candidate, je veux consulter les offres via GET /jobs afin de les filtrer"
+        acceptance:
+          - "Filtres source, région, contrat, télétravail ; pagination"
+          - "GET /jobs/{id} renvoie le détail, 404 si absente"
+        tasks:
+          - { id: T3.3.1, summary: "Écrire app/api/routes_jobs.py et ses tests" }
