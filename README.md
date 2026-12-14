@@ -5,7 +5,7 @@
 Agent IA de veille des offres informatiques en France : ingestion, nettoyage,
 catégorisation, extraction de compétences, analyse de CV et matching explicable.
 
-**Statut : Étape 3 (collecte des offres : secteur public et sites carrière des entreprises).**
+**Statut : Étape 4 (profil maître : CV, questions guidées et chat).**
 
 ## Démarrage rapide
 
@@ -17,7 +17,7 @@ catégorisation, extraction de compétences, analyse de CV et matching explicabl
 Au démarrage, le service `api` applique automatiquement les migrations
 (`RUN_MIGRATIONS=1` dans `docker-compose.yml`).
 
-Documentation interactive : http://localhost:8000/docs
+Interface (profil) : http://localhost:8000/ · documentation de l'API : http://localhost:8000/docs
 
 PostgreSQL est exposé sur `localhost:5433` (port 5432 dans le réseau Docker).
 
@@ -25,6 +25,7 @@ PostgreSQL est exposé sur `localhost:5433` (port 5432 dans le réseau Docker).
 
 | Commande               | Rôle                                                         |
 |------------------------|--------------------------------------------------------------|
+| `make run`             | Lance l'API sur le PC (nécessaire pour `claude_code`)        |
 | `make up` / `make down` | Démarre / arrête la stack                                   |
 | `make logs`            | Suit les logs de l'API                                       |
 | `make test`            | Lance pytest (base dédiée `jobradar_test`, recréée à chaque run) |
@@ -87,6 +88,52 @@ l'interdisent. Pour ces entreprises, utiliser les alertes e-mail de leur site ca
 Aucune donnée personnelle n'est stockée (noms et e-mails des recruteurs sont retirés).
 `GET /jobs` masque par défaut les doublons et les offres invalides
 (`include_duplicates=true`, `include_invalid=true` pour les voir).
+
+## Profil maître (Étape 4)
+
+Interface web : http://localhost:8000/ (HTML/JS servis par l'API, dossier `app/web/`).
+
+1. **Import du CV** (PDF, Word `.docx` ou texte, 5 Mo max). Il est analysé **une seule
+   fois** : son empreinte SHA-256 est conservée, un même fichier n'est pas réanalysé
+   (sauf « Réanalyser »). Un nouveau CV conserve ce que tu as ajouté toi-même.
+2. **Profil structuré** (`app/profile/schema.py`), stocké en JSON dans `candidates.profile` :
+   identité et coordonnées, titre et accroche, expériences, formations, projets,
+   certifications, compétences techniques (niveau, années, où elles ont servi),
+   savoir-être, langues, bénévolat, centres d'intérêt, critères de recherche. Chaque
+   élément indique sa source : CV, utilisateur ou suggestion confirmée. Tout reste
+   modifiable dans le formulaire.
+3. **Chatbot guidé** (`app/profile/assistant.py`, sans LLM) : il repère les champs vides
+   et pose une question à la fois. Exemples :
+   - « As-tu des certifications ? » Non : le profil affiche « Aucune certification ».
+     Oui : formulaire, puis « en as-tu une autre ? ».
+   - Une certification sans lien avec l'informatique ni les postes visés est **conservée
+     mais marquée `relevant: false`** (non mise en avant dans les CV adaptés), avec la
+     raison. L'utilisateur peut forcer le choix.
+   - Compétences liées (`data/skills.yaml`) : « Tu as Python et Excel : as-tu aussi fait
+     du VBA, de Power Query… ? ». Rien n'est ajouté sans confirmation ; les refus ne sont
+     plus proposés.
+4. **Chat libre** (Claude) : « j'ai aussi fait un stage chez X » ajoute l'expérience.
+   Claude n'ajoute que ce que l'utilisateur affirme, sans rien supprimer.
+5. **Progresser** (`app/profile/training.py`) : compare les compétences du profil à
+   celles citées dans les offres collectées pour les postes visés, puis propose des
+   formations et certifications (`data/training.yaml`, liens officiels, financement CPF).
+
+### LLM : fournisseurs et bascule automatique
+
+`LLM_PROVIDER` accepte une liste essayée dans l'ordre, par exemple `claude_code,mock`.
+Si un fournisseur échoue (quota dépassé, crédits épuisés, service arrêté, réponse
+invalide), le suivant prend le relais ; l'interface indique lequel a analysé le CV.
+
+| Fournisseur | Coût | Remarques |
+|-------------|------|-----------|
+| `claude_code` | inclus dans l'abonnement Claude | `claude -p` sur le PC où tu es connecté à Claude Code (exécutable de l'extension VS Code accepté). Lancer l'API avec `run.cmd` (ou `make run`), pas dans Docker. Usage strictement personnel. PDF scannés non lus. |
+| `ollama` | gratuit | Modèle local (https://ollama.com, puis `ollama pull qwen2.5:3b`). Le CV ne quitte pas le PC. Lent sur processeur ; PDF scannés non lus. |
+| `mistral` | crédits requis | L'offre gratuite de Mistral n'inclut pas l'API (erreur 402) : ignoré sans `MISTRAL_API_KEY`, sauté en cas de 402/429. |
+| `anthropic` | payant à l'usage | Claude (`claude-opus-5-5` par défaut) ; lit aussi les PDF scannés. |
+| `mock` | gratuit | Hors ligne : coordonnées et compétences connues, pas de chat libre. À mettre en dernier. |
+
+Les questions guidées et le formulaire fonctionnent sans LLM. Avec un fournisseur en
+ligne, le CV est envoyé à ce service ; le profil reste dans la base PostgreSQL locale.
 
 ## Modèle de données
 

@@ -53,6 +53,12 @@ class Candidate(CreatedAtMixin, UpdatedAtMixin, Base):
     remote_preference: Mapped[str | None] = mapped_column(Text)
     sectors: Mapped[list[Any]] = mapped_column(JSONB, default=list)
     raw_cv_text: Mapped[str | None] = mapped_column(Text)
+    # Profil maître complet (app.profile.schema.CandidateProfile), en JSON.
+    profile: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, server_default="{}")
+    cv_filename: Mapped[str | None] = mapped_column(Text)
+    # Empreinte du dernier CV analysé : le même fichier n'est pas réanalysé.
+    cv_sha256: Mapped[str | None] = mapped_column(Text)
+    cv_uploaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     skills: Mapped[list["CandidateSkill"]] = relationship(
         back_populates="candidate", cascade="all, delete-orphan", passive_deletes=True
